@@ -19,3 +19,9 @@ def test_answers_map_back_to_each_word(tmp_path):
 def test_words_with_spaces_are_refused(tmp_path):
     with pytest.raises(ValueError):
         accepted(tmp_path / "t", ["two words"])
+
+
+def test_a_word_split_at_zwnj_needs_every_part_accepted(tmp_path):
+    (tmp_path / "t.aff").write_text("SET UTF-8\n")
+    (tmp_path / "t.dic").write_text("1\nಬರಿ\n")
+    assert accepted(tmp_path / "t", ["ಫಿನ್ಸ್\u200cಬರಿ", "ಬರಿ"]) == [False, True]

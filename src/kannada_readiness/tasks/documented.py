@@ -52,9 +52,29 @@ def yes(c: Claim) -> bool:
 
 
 def listed(names: list[str]) -> str:
-    """Windows; Windows and macOS; Windows, macOS and iOS."""
+    """none; Windows; Windows and macOS; Windows, macOS and iOS."""
+    if not names:
+        return "none"
     return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 
 
-def do_not(names: list[str]) -> str:
-    return f"{listed(names)} {'does' if len(names) == 1 else 'do'} not"
+def count(credit: float, total: int) -> str:
+    """all 6, none of 5, or 4 of 5."""
+    if credit == total:
+        return f"all {total}"
+    if credit == 0:
+        return f"none of {total}"
+    return f"{credit:g} of {total}"
+
+
+def agree(credit: float, singular: str, plural: str) -> str:
+    """The verb form for a count: 1 tool understands, 2 tools understand."""
+    return singular if credit == 1 else plural
+
+
+def gaps(names: list[str], verb: str = "does") -> str:
+    """The clause naming who lacks it, or an empty string when nobody does."""
+    if not names:
+        return ""
+    plural = {"does": "do", "has": "have"}[verb]
+    return f"; {listed(names)} {verb if len(names) == 1 else plural} not"

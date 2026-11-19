@@ -14,7 +14,8 @@ from pathlib import Path
 
 from . import claims, report
 from .context import Context
-from .measure import gov_pdfs, ocr_english, spelling
+from .http import Client
+from .measure import gov_pdfs, ocr_english, ocr_kannada, ocr_text, spelling
 from .scorecard import build
 from .tasks import TASKS
 
@@ -44,24 +45,14 @@ def _dictionaries(ctx: Context) -> dict[str, Path]:
 def measure(ctx: Context, name: str) -> None:
     if name == "gov-pdfs":
         out = ctx.data("gov-pdfs", "english-text-layers.jsonl")
-        gov_pdfs.measure(ctx.data("gov-pdfs", "audit-pdfs.csv"), _dictionaries(ctx)["english"], out)
+        slow = Client(ctx.root / "cache" / "http", delay=1.5)
+        gov_pdfs.measure(slow, ctx.data("gov-pdfs", "audit-pdfs.csv"), _dictionaries(ctx)["english"], out)
     elif name == "spelling":
         d = _dictionaries(ctx)
         result = spelling.measure(ctx.download("wmt24pp"), d["kannada"], d["english"], d["open_kannada"])
         _write_json(ctx.data("spelling", "wmt24pp-false-alarms.json"), result)
     elif name == "ocr-english":
-        folder = ctx.data("ocr-english")
-        folder.mkdir(parents=True, exist_ok=True)
-        if not (folder / "pages.jsonl").exists():
-            ocr_english.collect(ctx.cached, folder / "pages.jsonl")
-        widths = ocr_english.kannada_widths(ctx.repo_file("ocr_benchmark", "gold/pages.jsonl").decode("utf-8"))
-        tessdata = ctx.download("tesseract_eng").parent
-        images = ctx.root / "cache" / "ocr-english"
-        ocr_english.run(ctx.cached, folder / "pages.jsonl", widths, tessdata, images, folder / "outputs.jsonl")
-        _write_json(
-            folder / "scores.json",
-            ocr_english.score(folder / "pages.jsonl", folder / "outputs.jsonl") | {"widths": widths},
-        )
+        measure_ocr(ctx)
     elif name == "macos":
         if platform.system() != "Darwin":
             print("skipped: the macOS probe runs only on macOS", file=sys.stderr)
@@ -75,6 +66,34 @@ def measure(ctx: Context, name: str) -> None:
         _write_json(ctx.data("local", "macos.json"), json.loads(probe.stdout))
     else:
         raise ValueError(f"unknown measurement {name}")
+
+
+def measure_ocr(ctx: Context) -> None:
+    """The English control at the resolution Wikisource serves, and 2 checks on resolution: the real
+    width of every Kannada scan, and the English control shrunk to the Kannada scans' line pitch.
+    The page collection is kept once written, so the English baseline stays fixed."""
+    folder = ctx.data("ocr-english")
+    folder.mkdir(parents=True, exist_ok=True)
+    pages = ocr_kannada.gold_pages(ctx.repo_file("ocr_benchmark", ocr_kannada.GOLD).decode("utf-8"))
+    widths_file = folder / "kannada-widths.json"
+    if not widths_file.exists():
+        clone = ctx.pins.repos["ocr_benchmark"].clone
+        _write_json(widths_file, ocr_kannada.widths(pages, ctx.cached, ctx.root / clone / "data" / "images"))
+    if not (folder / "pages.jsonl").exists():
+        ocr_english.collect(ctx.cached, folder / "pages.jsonl")
+    english = [json.loads(line) for line in (folder / "pages.jsonl").read_text(encoding="utf-8").splitlines()]
+    kannada = ocr_kannada.line_pitches(pages)
+    plan: dict[str, float] = {}
+    for name in ("modern", "old"):
+        plan |= ocr_text.quantile_plan(kannada[name], [r["title"] for r in english if r["subset"] == name])
+    tessdata = ctx.download("tesseract_eng").parent
+    images = ctx.root / "cache" / "ocr-english"
+    native, matched = folder / "outputs.jsonl", folder / "outputs-matched-pitch.jsonl"
+    ocr_english.run(ctx.cached, folder / "pages.jsonl", tessdata, images, native)
+    ocr_english.run(ctx.cached, folder / "pages.jsonl", tessdata, images, matched, pitches=plan)
+    result = ocr_english.scores(folder / "pages.jsonl", native)
+    result["matched_pitch"] = ocr_english.scores(folder / "pages.jsonl", matched)
+    _write_json(folder / "scores.json", result)
 
 
 def _write_json(path: Path, data: object) -> None:

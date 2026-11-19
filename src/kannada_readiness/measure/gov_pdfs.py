@@ -16,11 +16,9 @@ import json
 import re
 import subprocess
 import tempfile
-import time
-import urllib.request
 from pathlib import Path
 
-from ..http import USER_AGENT
+from ..http import Client
 from ..hunspell import accepted
 
 DAMAGE_LIMIT = 0.15
@@ -29,7 +27,7 @@ MIN_DICTIONARY_SHARE = 0.6
 UNREADABLE_BELOW = 0.2
 TOKEN = re.compile(r"\S+")
 WORD = re.compile(r"[A-Za-z]{3,}")
-BROKEN = re.compile(r"\(cid:\d+\)|[-�]")
+BROKEN = re.compile(r"\(cid:\d+\)|[\ue000-\uf8ff\ufffd]")
 
 
 def kannada_counts(audit_csv: Path) -> dict:
@@ -88,18 +86,16 @@ def classify(record: dict) -> str:
     return "clean" if ok else "broken"
 
 
-def pdf_text(url: str) -> str:
+def pdf_text(client: Client, url: str) -> str:
     with tempfile.TemporaryDirectory() as scratch:
         path = Path(scratch) / "doc.pdf"
-        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            path.write_bytes(response.read())
+        path.write_bytes(client.fetch(url, timeout=120))
         return subprocess.run(
             ["pdftotext", "-enc", "UTF-8", str(path), "-"], capture_output=True, text=True, check=True
         ).stdout
 
 
-def measure(audit_csv: Path, dictionary: Path, out: Path) -> None:
+def measure(client: Client, audit_csv: Path, dictionary: Path, out: Path) -> None:
     """Appends 1 line per candidate PDF to `out`; candidates already there are skipped."""
     done = {json.loads(line)["url"] for line in out.read_text().splitlines()} if out.exists() else set()
     with out.open("a", encoding="utf-8") as log:
@@ -108,12 +104,11 @@ def measure(audit_csv: Path, dictionary: Path, out: Path) -> None:
                 continue
             record = {"url": row["url"], "organization": row["organization"]}
             try:
-                record |= assess(pdf_text(row["final_url"] or row["url"]), dictionary)
+                record |= assess(pdf_text(client, row["final_url"] or row["url"]), dictionary)
             except Exception as error:
                 record |= {"error": f"{type(error).__name__}: {error}"[:200]}
             log.write(json.dumps(record, ensure_ascii=False) + "\n")
             log.flush()
-            time.sleep(1.5)
 
 
 def english_counts(measured: Path) -> dict:

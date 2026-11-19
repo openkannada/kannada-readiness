@@ -42,7 +42,8 @@ def evaluate(ctx: Context) -> TaskResult:
         score=score,
         kannada=kannada,
         english=english,
-        line=f"{t.kannada:g} of {t.platforms} common translators offer Kannada; {documented.do_not(missing)}.",
+        line=f"{documented.count(t.kannada, t.platforms).capitalize()} common translators "
+        f"{documented.agree(t.kannada, 'offers', 'offer')} Kannada{documented.gaps(missing)}.",
         basis="documented",
         method="Each service's language list; Microsoft Translator and Firefox were read from their public APIs "
         "on the run date.",

@@ -5,9 +5,9 @@
 
 kannada-ocr-benchmark scores Tesseract on validated Kannada Wikisource pages, split into modern
 print (1950 and later) and old print (1848 to 1948). This module builds the same split from
-validated English Wikisource books, shrinks each scan to the median width of the matching Kannada
-subset so neither language gets sharper scans, runs Tesseract's English model in the same page
-mode, and scores word and character error rates the same way.
+validated English Wikisource books, shrinks the scans to the same spread of line pitch (pixels
+between text lines) as the Kannada scans of the same era so neither language gets sharper text, runs Tesseract's English model in the
+same page mode, and scores both languages with the same normalization (measure/ocr_text.py).
 """
 
 from __future__ import annotations
@@ -16,9 +16,7 @@ import html
 import json
 import random
 import re
-import statistics
 import subprocess
-import unicodedata
 import urllib.error
 import urllib.parse
 from dataclasses import dataclass
@@ -26,10 +24,11 @@ from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
-from rapidfuzz.distance import Levenshtein
 
 from ..http import Client
+from .ocr_text import era, line_pitch, score_page, summary
 
 SITE = "https://en.wikisource.org"
 API = f"{SITE}/w/api.php"
@@ -40,15 +39,13 @@ PAGES_PER_BOOK = {"modern": 4, "old": 3}
 MIN_LETTERS = 400
 # Printed books run long; born-digital acts, court orders and letters, which OCR far more easily, do not.
 MIN_PAGES = 60
-NORMALIZATION = "nfc-zw-quotes-hyphen-v1"
-
-
-def subset_of(year: int) -> str | None:
-    if year >= 1950:
-        return "modern"
-    if 1848 <= year <= 1948:
-        return "old"
-    return None
+# Born-digital court documents that pass the page-count rule; they are not printed books.
+EXCLUDED_BOOKS = frozenset(
+    {
+        "United States v. Trump superseding indictment.pdf",
+        "For Women Scotland Ltd v The Scottish Ministers (2025, UKSC).pdf",
+    }
+)
 
 
 def index_fields(wikitext: str) -> dict[str, str]:
@@ -186,7 +183,12 @@ def index_records(client: Client, titles: list[str]) -> list[dict]:
 
 def eligible(record: dict, pages: int) -> bool:
     """English works of type book with 60 or more scanned pages."""
-    return record["language"] in ("", "en") and record["type"] == "book" and pages >= MIN_PAGES
+    return (
+        record["language"] in ("", "en")
+        and record["type"] == "book"
+        and pages >= MIN_PAGES
+        and record["title"].removeprefix("Index:") not in EXCLUDED_BOOKS
+    )
 
 
 def page_counts(client: Client, files: list[str]) -> dict[str, int]:
@@ -211,6 +213,25 @@ def spread(count: int, wanted: int, rng: random.Random) -> list[int]:
     return numbers[: wanted * 4]
 
 
+def choose_pages(client: Client, file: str, count: int, wanted: int, rng: random.Random) -> list[Page]:
+    """Up to `wanted` usable validated pages from 1 book, trying candidates spread through it."""
+    chosen: list[Page] = []
+    for number in spread(count, wanted, rng):
+        title = f"Page:{file}/{number}"
+        try:
+            body = client.get_text(f"{SITE}/wiki/{urllib.parse.quote(title.replace(' ', '_'))}")
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                continue
+            raise
+        page = parse_page(title, body)
+        if page and usable(page):
+            chosen.append(page)
+        if len(chosen) == wanted:
+            break
+    return chosen
+
+
 def collect(client: Client, out: Path) -> None:
     """Writes the control pages to `out` (JSONL): 1 line per page with its reference text."""
     rng = random.Random(SEED)
@@ -227,30 +248,17 @@ def collect(client: Client, out: Path) -> None:
             for r in records
             if r["language"] in ("", "en")
             and r["year"]
-            and (subset := subset_of(r["year"]))
+            and (subset := era(r["year"]))
             and books[subset] < BOOKS[subset]
         ]
         counts = page_counts(client, [r["title"].removeprefix("Index:") for r in wanted])
         for record in wanted:
-            subset = subset_of(record["year"])
+            subset = era(record["year"])
             file = record["title"].removeprefix("Index:")
             count = counts.get(file, 0)
             if books[subset] >= BOOKS[subset] or not eligible(record, count):
                 continue
-            chosen = []
-            for number in spread(count, PAGES_PER_BOOK[subset], rng):
-                title = f"Page:{file}/{number}"
-                try:
-                    body = client.get_text(f"{SITE}/wiki/{urllib.parse.quote(title.replace(' ', '_'))}")
-                except urllib.error.HTTPError as error:
-                    if error.code == 404:
-                        continue
-                    raise
-                page = parse_page(title, body)
-                if page and usable(page):
-                    chosen.append(page)
-                if len(chosen) == PAGES_PER_BOOK[subset]:
-                    break
+            chosen = choose_pages(client, file, count, PAGES_PER_BOOK[subset], rng)
             if len(chosen) < 2:
                 continue
             books[subset] += 1
@@ -270,85 +278,63 @@ def collect(client: Client, out: Path) -> None:
     out.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in pages), encoding="utf-8")
 
 
-def kannada_widths(gold_jsonl: str) -> dict[str, int]:
-    """Median scan width of each Kannada benchmark subset."""
-    widths: dict[str, list[int]] = {}
-    for line in gold_jsonl.splitlines():
-        if line.strip():
-            row = json.loads(line)
-            widths.setdefault(row["subset"], []).append(int(row["image_width"]))
-    return {name: int(statistics.median(values)) for name, values in widths.items()}
-
-
-def run(client: Client, pages: Path, widths: dict[str, int], tessdata: Path, images: Path, out: Path) -> None:
-    """Tesseract's English model (oem 1, psm 3, its defaults) on every control page."""
+def run(
+    client: Client, pages: Path, tessdata: Path, images: Path, out: Path, pitches: dict[str, float] | None = None
+) -> None:
+    """Tesseract's English model (oem 1, psm 3, its defaults) on every control page, at the
+    resolution Wikisource serves. With `pitches`, each scan is first shrunk until its line pitch
+    matches its planned Kannada line pitch; a scan already coarser is left as it is."""
     images.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in pages.read_text(encoding="utf-8").splitlines()]
     results = []
     for row in rows:
-        path = images / (re.sub(r"\W+", "_", row["title"])[:150] + ".png")
-        if not path.exists():
-            scan = Image.open(BytesIO(client.get(row["image_url"]))).convert("L")
-            width = widths[row["subset"]]
-            if scan.width > width:
-                scan = scan.resize((width, round(scan.height * width / scan.width)), Image.LANCZOS)
-            scan.save(path)
-        text = subprocess.run(
+        scan = Image.open(BytesIO(client.get(row["image_url"]))).convert("L")
+        record = {"title": row["title"]}
+        if pitches is not None:
+            pitch, target = line_pitch(np.asarray(scan)), pitches[row["title"]]
+            record |= {"line_pitch": pitch, "target_pitch": target}
+            if pitch > target > 0:
+                scan = scan.resize(
+                    (round(scan.width * target / pitch), round(scan.height * target / pitch)), Image.LANCZOS
+                )
+        path = images / f"{re.sub(r'\W+', '_', row['title'])[:140]}-{scan.width}.png"
+        scan.save(path)
+        record["width"] = scan.width
+        record["output"] = subprocess.run(
             [
-                "tesseract",
-                str(path),
-                "stdout",
-                "--tessdata-dir",
-                str(tessdata),
-                "-l",
-                "eng",
-                "--oem",
-                "1",
-                "--psm",
-                "3",
+                *("tesseract", str(path), "stdout", "--tessdata-dir", str(tessdata)),
+                *("-l", "eng", "--oem", "1", "--psm", "3"),
             ],
             capture_output=True,
             text=True,
             check=True,
         ).stdout
-        results.append({"title": row["title"], "output": text})
+        results.append(record)
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in results), encoding="utf-8")
 
 
-QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
-ZERO_WIDTH = dict.fromkeys(map(ord, "​‌‍⁠﻿­"))
+# A page the line-pitch match shrank below this share of its size was mostly mismeasured: the
+# autocorrelation locked onto twice the real line spacing.
+MIN_SHRINK = 0.4
 
 
-def normalize(text: str) -> str:
-    """NFC, zero-width characters out, curly quotes and dashes folded, line-end hyphens joined,
-    whitespace collapsed. The English counterpart of the benchmark's nfc-zw-anusvara-v1."""
-    text = unicodedata.normalize("NFC", text).translate(ZERO_WIDTH).translate(QUOTES)
-    text = re.sub(r"(?<=\S)-\s*\n\s*(?=\S)", "", text)
-    return re.sub(r"\s+", " ", text).strip()
+def kept(record: dict) -> bool:
+    pitch, target = record.get("line_pitch", 0), record.get("target_pitch", 0)
+    return not (pitch > target > 0 and target / pitch < MIN_SHRINK)
 
 
-def score(pages: Path, outputs: Path) -> dict:
-    """Character and word error rates per subset, summed over pages."""
-    hyp = {r["title"]: r["output"] for r in map(json.loads, outputs.read_text(encoding="utf-8").splitlines())}
-    totals: dict[str, dict] = {}
-    for row in map(json.loads, pages.read_text(encoding="utf-8").splitlines()):
-        ref, out = normalize(row["text"]), normalize(hyp[row["title"]])
-        t = totals.setdefault(
-            row["subset"],
-            {"pages": 0, "books": set(), "chars": 0, "char_errors": 0, "words": 0, "word_errors": 0},
-        )
-        t["pages"] += 1
-        t["books"].add(row["book"])
-        t["chars"] += len(ref)
-        t["char_errors"] += Levenshtein.distance(ref, out)
-        t["words"] += len(ref.split())
-        t["word_errors"] += Levenshtein.distance(ref.split(), out.split())
+def scores(pages: Path, outputs: Path) -> dict[str, dict]:
+    """Error rates per era, scored as the Kannada side is."""
+    records = [json.loads(line) for line in outputs.read_text(encoding="utf-8").splitlines()]
+    hyp = {r["title"]: r["output"] for r in records if kept(r)}
+    rows = [json.loads(line) for line in pages.read_text(encoding="utf-8").splitlines()]
     return {
-        name: {
-            "pages": t["pages"],
-            "books": len(t["books"]),
-            "cer": t["char_errors"] / t["chars"],
-            "wer": t["word_errors"] / t["words"],
-        }
-        for name, t in totals.items()
+        name: summary(
+            [
+                score_page(r["book"], r["text"], hyp[r["title"]])
+                for r in rows
+                if r["subset"] == name and r["title"] in hyp
+            ]
+        )
+        for name in ("modern", "old")
     }

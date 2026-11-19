@@ -31,7 +31,7 @@ def evaluate(ctx: Context) -> TaskResult:
         line=f"On the same correct text, the Kannada dictionary flags {kn:.0%} of words and the English one {en:.0%}.",
         basis="measured",
         method=f"Hunspell with LibreOffice's kn_IN and en_US dictionaries on the {m['segments']} professionally "
-        "translated segments of WMT24++ (Apache 2.0). Every flagged word is a false alarm.",
+        "translated segments of WMT24++ (Apache 2.0). Nearly every flagged word is a false alarm.",
         sources=[
             Source(
                 "LibreOffice dictionaries",
@@ -46,7 +46,7 @@ def evaluate(ctx: Context) -> TaskResult:
             *documented.sources(ctx, "spell_check"),
         ],
         notes=[
-            "Words flagged include ಆದ್ದರಿಂದ (therefore), ತುಂಬಾ (very) and ಹೇಳಿದರು (said).",
+            "Correct words flagged include ಆದ್ದರಿಂದ (therefore), ಹೇಳಿದರು (said) and ಮೊದಲ (first).",
             f"Built-in Kannada spell checking: {', '.join(available) or 'none'}. Word's Kannada checker is not measured.",
         ],
         with_open_kannada=f"Open Kannada's kn_IN dictionary flags {ok:.0%} of the same words; it is not shipped anywhere yet.",

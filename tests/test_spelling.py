@@ -15,3 +15,9 @@ def test_kannada_words_drop_edge_joiners_and_punctuation():
 
 def test_english_apostrophes_stay_in_the_word():
     assert english_words("don’t stop") == ["don't", "stop"]
+
+
+def test_an_ending_written_apart_after_a_number_is_not_a_word():
+    assert kannada_words("2022 ರಲ್ಲಿ ಮನೆ") == ["ಮನೆ"]
+    assert kannada_words("2022 ರ ಮನೆ") == ["ಮನೆ"]
+    assert kannada_words("2 ಮನೆ") == ["ಮನೆ"]

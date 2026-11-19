@@ -23,7 +23,8 @@ def evaluate(ctx: Context) -> TaskResult:
         score=score,
         kannada=kannada,
         english=english,
-        line=f"{t.kannada:g} of {t.platforms} built-in screen readers speak Kannada; {documented.do_not(missing)}.",
+        line=f"{documented.count(t.kannada, t.platforms).capitalize()} built-in screen readers "
+        f"{documented.agree(t.kannada, 'speaks', 'speak')} Kannada{documented.gaps(missing)}.",
         basis="documented",
         method="Vendor language lists for Narrator, VoiceOver on macOS and iOS, TalkBack, ChromeVox and Orca; "
         "the macOS voice was checked on a Mac.",

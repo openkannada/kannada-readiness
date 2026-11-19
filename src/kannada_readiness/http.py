@@ -39,9 +39,18 @@ class Client:
             return path.read_bytes()
         body = self._fetch(url, timeout)
         path.write_bytes(body)
-        with (self.cache / "requests.jsonl").open("a", encoding="utf-8") as log:
-            log.write(json.dumps({"url": url, "at": now(), "bytes": len(body)}) + "\n")
+        self._log(url, len(body))
         return body
+
+    def fetch(self, url: str, timeout: float = 60) -> bytes:
+        """A GET that is paced and logged like the others but not cached, for large one-off files."""
+        body = self._fetch(url, timeout)
+        self._log(url, len(body))
+        return body
+
+    def _log(self, url: str, size: int) -> None:
+        with (self.cache / "requests.jsonl").open("a", encoding="utf-8") as log:
+            log.write(json.dumps({"url": url, "at": now(), "bytes": size}) + "\n")
 
     def _fetch(self, url: str, timeout: float, attempts: int = 4) -> bytes:
         """GET with a pause before each request; a 429 or 503 waits for Retry-After, then tries again."""

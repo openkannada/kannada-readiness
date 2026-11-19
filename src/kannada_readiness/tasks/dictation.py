@@ -18,7 +18,6 @@ def evaluate(ctx: Context) -> TaskResult:
     kannada, english = documented.sides(t, "platforms")
     voice = next(r for r in ctx.live_json(COMMON_VOICE) if r["locale"] == "kn")
     sentences = voice["sentencesCount"]
-    have = [c.name for c in documented.rows(ctx, CAPABILITY) if documented.yes(c)]
     missing = [c.name for c in documented.rows(ctx, CAPABILITY) if c.kannada == "no"]
     return TaskResult(
         id="dictation",
@@ -27,7 +26,9 @@ def evaluate(ctx: Context) -> TaskResult:
         score=score,
         kannada=kannada,
         english=english,
-        line=f"{t.kannada:g} of {t.platforms} platforms take Kannada dictation ({documented.listed(have)}); {documented.do_not(missing)}.",
+        line=f"{documented.count(t.kannada, t.platforms).capitalize()} built-in dictation tools "
+        f"{documented.agree(t.kannada, 'understands', 'understand')} Kannada"
+        f"{documented.gaps(missing)}.",
         basis="documented",
         method="Vendor language lists for Windows voice typing, Apple Dictation on macOS and iOS, Gboard voice "
         "typing and ChromeOS dictation; the macOS speech recognizer was checked on a Mac.",

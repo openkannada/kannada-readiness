@@ -49,7 +49,7 @@ design/                 the page spec and mockup for openkannada.org/scorecard/
 
 - A score always compares Kannada with English on the same footing: the same text, the same pages, the same tools. When the English side cannot be measured, say so in the task's notes.
 - Every external input is pinned in `sources.toml`, or read live and listed in the result's `inputs.live`.
-- A documented claim needs a vendor page or a committed local check, and an exact quote of at most 15 words. Mark a claim `unclear` rather than guessing; unclear rows are not scored.
+- A documented claim needs a vendor page or a committed local check, and an exact quote of at most 15 words, or "absent from list" when the full list was read and has no Kannada ("absent from documentation" when the vendor documents no such feature). Mark a claim `unclear` rather than guessing; unclear rows are not scored.
 - Never change a quarter's results by hand. Change the code or the data, rerun, and explain the change in the PR.
 - No paid API without approved spend. Never contact a vendor or post anything from here.
 - Every behavior change gets a test. For each new rule, remove it, confirm a test fails, then restore it.

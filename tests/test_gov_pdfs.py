@@ -41,3 +41,7 @@ def test_text_layers_are_classified_from_their_measures():
     assert classify(rec(5000, 0.02, 0.9)) == "clean"
     assert classify(rec(5000, 0.3, 0.9)) == "broken"
     assert classify(rec(5000, 0.02, 0.5)) == "broken"
+
+
+def test_unmapped_glyphs_count_as_damage():
+    assert damage("word \ue001\ue002 other \ufffd") == 2 / 4

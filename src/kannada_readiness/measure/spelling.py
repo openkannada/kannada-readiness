@@ -3,9 +3,10 @@
 
 """False alarms of the spell checkers people get, on the same professionally translated text.
 
-Both sides of WMT24++ en-kn_IN are correct, edited text, so every word a dictionary rejects is a
-false alarm the writer has to look at. Both dictionaries come from LibreOffice's dictionaries
+Both sides of WMT24++ en-kn_IN are professionally translated and edited, so nearly every word a
+dictionary rejects is a false alarm the writer has to look at. Both dictionaries come from LibreOffice's dictionaries
 repository at 1 commit: en_US, and kn_IN, which the repository has carried since May 2025.
+Names and colloquial spellings are flagged in both languages; they are a small share of the text.
 Open Kannada's own kn_IN, not yet shipped anywhere, is measured on the same words for comparison.
 """
 
@@ -29,18 +30,28 @@ def segments(wmt_jsonl: Path) -> list[tuple[str, str]]:
     return [(r["source"], r["target"]) for r in rows if not r["is_bad_source"]]
 
 
-def _chunks_without_digits(text: str) -> list[str]:
-    """Whitespace chunks with no digit in them: a number with a case ending, such as
-    2019ರಲ್ಲಿ or 1990s, is not a dictionary word in either language."""
-    return [c for c in text.split() if not any(ch.isdigit() for ch in c)]
+# Case endings written as a separate word after a number, as in 2022 ರಲ್ಲಿ (in 2022).
+NUMBER_ENDINGS = frozenset({"ರ", "ರಲ್ಲಿ", "ರಿಂದ", "ರಂದು", "ರವರೆಗೆ", "ರಲ್ಲೂ", "ರಷ್ಟು", "ನೇ", "ರವರೆಗಿನ", "ರಿಂದಲೂ"})
+
+
+def _word_chunks(text: str) -> list[str]:
+    """Whitespace chunks that can be dictionary words. A number, a number with a case ending
+    (2019ರಲ್ಲಿ, 1990s) and an ending written apart after a number (2022 ರಲ್ಲಿ) are not."""
+    chunks, previous = [], ""
+    for chunk in text.split():
+        number_ending = any(c.isdigit() for c in previous) and chunk.strip(".,;:!?)") in NUMBER_ENDINGS
+        if not any(c.isdigit() for c in chunk) and not number_ending:
+            chunks.append(chunk)
+        previous = chunk
+    return chunks
 
 
 def english_words(text: str) -> list[str]:
-    return [w.replace("\u2019", "'") for c in _chunks_without_digits(text) for w in ENGLISH_WORD.findall(c)]
+    return [w.replace("\u2019", "'") for c in _word_chunks(text) for w in ENGLISH_WORD.findall(c)]
 
 
 def kannada_words(text: str) -> list[str]:
-    chunks = _chunks_without_digits(unicodedata.normalize("NFC", text))
+    chunks = _word_chunks(unicodedata.normalize("NFC", text))
     words = (w.strip("\u200c\u200d") for c in chunks for w in KANNADA_WORD.findall(c))
     return [w for w in words if w]
 

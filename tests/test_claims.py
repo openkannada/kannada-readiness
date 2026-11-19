@@ -48,10 +48,19 @@ def test_stale_reports_a_missing_quote_and_skips_absence_claims():
     assert pages.fetched == ["https://a", "https://b"]
 
 
-def test_lists_read_as_english():
-    from kannada_readiness.tasks.documented import do_not, listed
+def test_lists_and_counts_read_as_english():
+    from kannada_readiness.tasks.documented import count, gaps, listed
 
-    assert listed(["Windows"]) == "Windows"
+    assert listed([]) == "none"
     assert listed(["Windows", "macOS", "iOS"]) == "Windows, macOS and iOS"
-    assert do_not(["Windows"]) == "Windows does not"
-    assert do_not(["DeepL", "Apple"]) == "DeepL and Apple do not"
+    assert (count(6, 6), count(0, 5), count(1.5, 5)) == ("all 6", "none of 5", "1.5 of 5")
+    assert gaps([]) == ""
+    assert gaps(["Windows"]) == "; Windows does not"
+    assert gaps(["DeepL", "Apple"]) == "; DeepL and Apple do not"
+
+
+def test_verbs_agree_with_the_count():
+    from kannada_readiness.tasks.documented import agree
+
+    assert agree(1, "speaks", "speak") == "speaks"
+    assert (agree(0, "speaks", "speak"), agree(4, "speaks", "speak")) == ("speak", "speak")
