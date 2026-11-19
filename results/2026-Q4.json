@@ -2,7 +2,7 @@
  "scorecard": "Kannada readiness scorecard",
  "edition": 0,
  "quarter": "2026-Q4",
- "generated_at": "2026-11-19T15:28:22Z",
+ "generated_at": "2026-11-19T16:13:09Z",
  "scale": "0 to 100 per task: 100 means the task is as easy in Kannada as in English.",
  "bands": [
   {
@@ -111,7 +111,7 @@
     "value": 1.0,
     "text": "6 of 6 built in, all with QWERTY"
    },
-   "line": "All 6 platforms have a Kannada keyboard built in; only Ubuntu has the KGP (Nudi) layout.",
+   "line": "All 6 platforms have a Kannada keyboard built in; only Ubuntu ships the KGP (Nudi) layout.",
    "basis": "documented",
    "method": "6 platforms: Windows 11, macOS, ChromeOS, Ubuntu, Android with Gboard, iOS. Half the score for any built-in Kannada keyboard, half for the KGP layout, the standard taught for Nudi.",
    "sources": [
@@ -126,8 +126,8 @@
      "ref": "2026-11-19"
     },
     {
-     "label": "Ubuntu desktop (GNOME, IBus + m17n)",
-     "url": "https://sources.debian.org/api/src/m17n-db/1.8.10-1/MIM/",
+     "label": "Ubuntu desktop (GNOME)",
+     "url": "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/743d4eea0f9b51d352e20736993962d7b45d52e8/symbols/in",
      "ref": "2026-11-19"
     },
     {
@@ -161,8 +161,8 @@
      "ref": "2026-11-19"
     },
     {
-     "label": "Ubuntu desktop (GNOME, IBus + m17n)",
-     "url": "https://sources.debian.org/api/src/m17n-db/1.8.10-1/MIM/",
+     "label": "Ubuntu desktop (GNOME)",
+     "url": "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/743d4eea0f9b51d352e20736993962d7b45d52e8/symbols/in",
      "ref": "2026-11-19"
     },
     {
@@ -177,6 +177,7 @@
     }
    ],
    "notes": [
+    "Half the score rests on the KGP layout: Karnataka's government offices type on it with Nudi. Phones ship InScript and phonetic layouts instead.",
     "Typing speed with each layout is not measured yet. Method: keystrokes per sentence on the same parallel text, Kannada InScript and phonetic against English QWERTY."
    ],
    "with_open_kannada": "",
@@ -195,10 +196,10 @@
       "note": "Kannada Phonetic is a built-in ChromeOS input method (Chromium source; Google's help page lists no layouts). No InScript or KGP found."
      },
      {
-      "platform": "Ubuntu desktop (GNOME, IBus + m17n)",
+      "platform": "Ubuntu desktop (GNOME)",
       "kannada": "yes",
       "english": "yes",
-      "note": "Debian m17n-db ships kn-kgp, kn-inscript, kn-inscript2, kn-itrans, kn-optitransv2, kn-typewriter (Ubuntu inherits Debian package). KGP is present. Not verified that GNOME Settings lists each by name; settle with ibus-m17n installed and Settings > Keyboard > Add Input Source."
+      "note": "xkeyboard-config ships the Kannada and Kannada (KaGaPa, phonetic) layouts; IBus with m17n-db adds kn-inscript, kn-itrans and kn-kgp."
      },
      {
       "platform": "Android (Gboard)",
@@ -239,10 +240,10 @@
       "note": "Kannada Phonetic only. English counterpart: QWERTY, built in everywhere."
      },
      {
-      "platform": "Ubuntu desktop (GNOME, IBus + m17n)",
+      "platform": "Ubuntu desktop (GNOME)",
       "kannada": "yes",
       "english": "yes",
-      "note": "m17n-db ships kn-kgp.mim. English counterpart: QWERTY, built in everywhere."
+      "note": "xkeyboard-config, the keyboard data every GNOME desktop ships, includes Kannada (KaGaPa, phonetic). m17n-db adds kn-kgp for IBus. English counterpart: QWERTY, built in everywhere."
      },
      {
       "platform": "Android (Gboard)",
@@ -268,7 +269,7 @@
    "question": "How many correctly spelled words does the spell checker wrongly flag?",
    "score": 6,
    "kannada": {
-    "value": 0.4378,
+    "value": 0.4361,
     "text": "44% of words flagged"
    },
    "english": {
@@ -277,7 +278,7 @@
    },
    "line": "On the same correct text, the Kannada dictionary flags 44% of words and the English one 3%.",
    "basis": "measured",
-   "method": "Hunspell with LibreOffice's kn_IN and en_US dictionaries on the 960 professionally translated segments of WMT24++ (Apache 2.0). Every flagged word is a false alarm.",
+   "method": "Hunspell with LibreOffice's kn_IN and en_US dictionaries on the 960 professionally translated segments of WMT24++ (Apache 2.0). Nearly every flagged word is a false alarm.",
    "sources": [
     {
      "label": "LibreOffice dictionaries",
@@ -326,7 +327,7 @@
     }
    ],
    "notes": [
-    "Words flagged include ಆದ್ದರಿಂದ (therefore), ತುಂಬಾ (very) and ಹೇಳಿದರು (said).",
+    "Correct words flagged include ಆದ್ದರಿಂದ (therefore), ಹೇಳಿದರು (said) and ಮೊದಲ (first).",
     "Built-in Kannada spell checking: Microsoft Word / Microsoft 365 (Editor). Word's Kannada checker is not measured."
    ],
    "with_open_kannada": "Open Kannada's kn_IN dictionary flags 22% of the same words; it is not shipped anywhere yet.",
@@ -357,10 +358,10 @@
       ]
      },
      "kannada": {
-      "tokens": 23113,
-      "types": 9988,
-      "rejected_tokens": 10119,
-      "rejected_share": 0.43780556396832954,
+      "tokens": 23041,
+      "types": 9981,
+      "rejected_tokens": 10048,
+      "rejected_share": 0.4360921834989801,
       "top_rejected": [
        "ಅನ್ನು",
        "ಆದ್ದರಿಂದ",
@@ -370,23 +371,22 @@
        "ಹೇಳಿದರು",
        "ನಿಜವಾಗಿಯೂ",
        "ಎಂಬುದನ್ನು",
-       "ರ",
-       "ರಲ್ಲಿ",
        "ಥಸ್ಸಾಲಿನ್",
        "ಮೊದಲ",
        "ಬಿಯರ್",
        "ಕಯೆಲ್",
-       "ಮಾಡಬಹುದು"
+       "ಮಾಡಬಹುದು",
+       "ಇನ್ನಷ್ಟು",
+       "ಎಂದಿಗೂ"
       ]
      },
      "kannada_open_kannada": {
-      "tokens": 23113,
-      "types": 9988,
-      "rejected_tokens": 5028,
-      "rejected_share": 0.21753991260329686,
+      "tokens": 23041,
+      "types": 9981,
+      "rejected_tokens": 4989,
+      "rejected_share": 0.21652706045744544,
       "top_rejected": [
        "ಕೊಹ್ರೆನ್",
-       "ರಲ್ಲಿ",
        "ಥಸ್ಸಾಲಿನ್",
        "ಬಿಯರ್",
        "ಕಯೆಲ್",
@@ -399,7 +399,8 @@
        "ಟೆನುಕ್",
        "ಮಿಲಿಯನ್",
        "ಬಹಳಷ್ಟು",
-       "ಐರ್ವೆನ್"
+       "ಐರ್ವೆನ್",
+       "ಇತ್ತೀಚಿನ"
       ]
      }
     },
@@ -449,7 +450,7 @@
     ]
    },
    "order": 2,
-   "score_exact": 6.29,
+   "score_exact": 6.32,
    "band": "Far behind"
   },
   {
@@ -623,7 +624,7 @@
     "value": 1.0,
     "text": "5 of 5 tools"
    },
-   "line": "None of 5 common document tools converts Nudi or Baraha text; an old English file opens in all of them.",
+   "line": "None of 5 common document tools convert Nudi or Baraha text; an old English file opens in all of them.",
    "basis": "documented",
    "method": "Each tool's documentation, searched for a built-in legacy Kannada converter. Without one, a Nudi file shows Latin gibberish such as PÀ£ÁðlPÀ for ಕರ್ನಾಟಕ.",
    "sources": [
@@ -760,21 +761,21 @@
    "id": "ocr-print",
    "title": "OCR a printed page",
    "question": "How many words does free OCR get wrong on a page printed since 1950?",
-   "score": 9,
+   "score": 13,
    "kannada": {
-    "value": 0.2741,
-    "text": "27% of words wrong"
+    "value": 0.3152,
+    "text": "32% of words wrong"
    },
    "english": {
-    "value": 0.024,
-    "text": "2% of words wrong"
+    "value": 0.0402,
+    "text": "4% of words wrong"
    },
-   "line": "Tesseract gets 27% of Kannada words wrong and 2% of English words, so Kannada needs 11.4 times the corrections.",
+   "line": "Tesseract gets 32% of Kannada words wrong and 4% of English words, so Kannada needs 7.8 times the corrections.",
    "basis": "measured",
-   "method": "Tesseract 5 with its stock model, default page mode, on validated Wikisource pages: 70 Kannada pages from 11 books (kannada-ocr-benchmark) and 40 English pages from 10 books, scans shrunk to the same width.",
+   "method": "Tesseract 5 with its stock model, default page mode, on validated Wikisource pages at the resolution Wikisource serves: 98 Kannada pages from 12 books (kannada-ocr-benchmark) and 40 English pages from 10 printed books, both scored the same way.",
    "sources": [
     {
-     "label": "kannada-ocr-benchmark results",
+     "label": "kannada-ocr-benchmark gold pages and Tesseract outputs",
      "url": "https://github.com/openkannada/kannada-ocr-benchmark/tree/fceb56b893e9e9ab56a66517ae342c25d2854c8c",
      "ref": "fceb56b893e9e9ab56a66517ae342c25d2854c8c"
     },
@@ -815,45 +816,56 @@
     }
    ],
    "notes": [
-    "Character error rate: Kannada 5.8%, English 0.9%.",
-    "Kannada interval for word errors, resampling books: 21% to 36%.",
+    "Resolution does not explain the gap: Kannada pages scanned 1200 pixels wide or more get 39% of words wrong, narrower ones 30%. English pages shrunk to the Kannada scans' line spacing get 11% wrong, which would make this score 35.",
+    "Character error rate: Kannada 7.9%, English 2.4%.",
+    "95% intervals for word errors, resampling books: Kannada 24% to 40%, English 2% to 7%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."
    ],
-   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 22% of Kannada words wrong.",
+   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 24% of Kannada words wrong.",
    "details": {
     "kannada": {
-     "pages": 70,
-     "books": 11,
-     "cer": 0.05829794671958379,
-     "cer_95": [
-      0.038502683745895314,
-      0.08886257518468184
-     ],
-     "wer": 0.27405768739896197,
+     "pages": 98,
+     "books": 12,
+     "cer": 0.0789464032919396,
+     "wer": 0.31521739130434784,
      "wer_95": [
-      0.20706029925633904,
-      0.36081551466931877
+      0.24011989342806395,
+      0.40327136569664324
      ]
     },
     "kannada_open_kannada": {
-     "pages": 70,
-     "books": 11,
-     "cer": 0.046113984309935324,
-     "cer_95": [
-      0.029735557825445465,
-      0.07319858121568437
-     ],
-     "wer": 0.2184974049178933,
+     "pages": 98,
+     "books": 12,
+     "cer": 0.06089501441323818,
+     "wer": 0.2422705314009662,
      "wer_95": [
-      0.15984430749270193,
-      0.2882867132867133
+      0.18648495173197047,
+      0.31319120586275817
      ]
     },
     "english": {
      "pages": 40,
      "books": 10,
-     "cer": 0.00884114990834712,
-     "wer": 0.02404610492845787
+     "cer": 0.024320457796852647,
+     "wer": 0.04021937842778794,
+     "wer_95": [
+      0.019484808454425365,
+      0.06569893013210105
+     ]
+    },
+    "english_matched_pitch": {
+     "pages": 34,
+     "books": 10,
+     "cer": 0.05889220534622713,
+     "wer": 0.11135179042848439,
+     "wer_95": [
+      0.019496750541576405,
+      0.23854940667627814
+     ]
+    },
+    "kannada_by_width": {
+     "1200_or_more": 0.3909128121162505,
+     "under_1200": 0.3021180137422965
     },
     "consumer_tools": [
      {
@@ -895,28 +907,28 @@
     ]
    },
    "order": 6,
-   "score_exact": 8.77,
+   "score_exact": 12.76,
    "band": "Far behind"
   },
   {
    "id": "ocr-old-book",
    "title": "OCR an old book page",
    "question": "How many words does free OCR get wrong on a page printed between 1848 and 1948?",
-   "score": 8,
+   "score": 9,
    "kannada": {
-    "value": 0.4954,
-    "text": "50% of words wrong"
+    "value": 0.482,
+    "text": "48% of words wrong"
    },
    "english": {
     "value": 0.0417,
     "text": "4% of words wrong"
    },
-   "line": "Tesseract gets 50% of Kannada words wrong and 4% of English words, so Kannada needs 11.9 times the corrections.",
+   "line": "Tesseract gets 48% of Kannada words wrong and 4% of English words, so Kannada needs 11.6 times the corrections.",
    "basis": "measured",
-   "method": "Tesseract 5 with its stock model, default page mode, on validated Wikisource pages: 122 Kannada pages from 34 books (kannada-ocr-benchmark) and 60 English pages from 20 books, scans shrunk to the same width.",
+   "method": "Tesseract 5 with its stock model, default page mode, on validated Wikisource pages at the resolution Wikisource serves: 124 Kannada pages from 31 books (kannada-ocr-benchmark) and 60 English pages from 20 printed books, both scored the same way.",
    "sources": [
     {
-     "label": "kannada-ocr-benchmark results",
+     "label": "kannada-ocr-benchmark gold pages and Tesseract outputs",
      "url": "https://github.com/openkannada/kannada-ocr-benchmark/tree/fceb56b893e9e9ab56a66517ae342c25d2854c8c",
      "ref": "fceb56b893e9e9ab56a66517ae342c25d2854c8c"
     },
@@ -957,45 +969,56 @@
     }
    ],
    "notes": [
-    "Character error rate: Kannada 11.2%, English 1.4%.",
-    "Kannada interval for word errors, resampling books: 43% to 56%.",
+    "Resolution does not explain the gap: Kannada pages scanned 1200 pixels wide or more get 52% of words wrong, narrower ones 43%. English pages shrunk to the Kannada scans' line spacing get 4% wrong, which would make this score 8.",
+    "Character error rate: Kannada 10.7%, English 1.4%.",
+    "95% intervals for word errors, resampling books: Kannada 42% to 55%, English 3% to 6%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."
    ],
-   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 42% of Kannada words wrong.",
+   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 40% of Kannada words wrong.",
    "details": {
     "kannada": {
-     "pages": 122,
-     "books": 34,
-     "cer": 0.11181127807400226,
-     "cer_95": [
-      0.09008931761343338,
-      0.1361724540085023
-     ],
-     "wer": 0.4954484837942831,
+     "pages": 124,
+     "books": 31,
+     "cer": 0.1071741799684266,
+     "wer": 0.4819501953694524,
      "wer_95": [
-      0.43305094717025533,
-      0.5632279534109818
+      0.42236934614483246,
+      0.5529274912756883
      ]
     },
     "kannada_open_kannada": {
-     "pages": 122,
-     "books": 34,
-     "cer": 0.08064799398652589,
-     "cer_95": [
-      0.06375986697250721,
-      0.09975432316371877
-     ],
-     "wer": 0.4230880732881081,
+     "pages": 124,
+     "books": 31,
+     "cer": 0.07619014208033678,
+     "wer": 0.40461888376975563,
      "wer_95": [
-      0.3642283618891067,
-      0.490836197021764
+      0.34491746307558646,
+      0.47432128652948297
      ]
     },
     "english": {
      "pages": 60,
      "books": 20,
      "cer": 0.013808249608724189,
-     "wer": 0.04171356218345526
+     "wer": 0.04171356218345526,
+     "wer_95": [
+      0.02848017034868246,
+      0.056595230908542106
+     ]
+    },
+    "english_matched_pitch": {
+     "pages": 53,
+     "books": 19,
+     "cer": 0.013703053703053704,
+     "wer": 0.03946955430006278,
+     "wer_95": [
+      0.02557895586218026,
+      0.05578825416629534
+     ]
+    },
+    "kannada_by_width": {
+     "1200_or_more": 0.5185770750988142,
+     "under_1200": 0.4292016507755799
     },
     "consumer_tools": [
      {
@@ -1037,7 +1060,7 @@
     ]
    },
    "order": 7,
-   "score_exact": 8.42,
+   "score_exact": 8.66,
    "band": "Far behind"
   },
   {
@@ -1213,7 +1236,7 @@
     "value": 1.0,
     "text": "4 of 4 platforms"
    },
-   "line": "1 of 4 platforms take Kannada dictation (Android); Windows, macOS and iOS do not.",
+   "line": "1 of 4 built-in dictation tools understands Kannada; Windows, macOS and iOS do not.",
    "basis": "documented",
    "method": "Vendor language lists for Windows voice typing, Apple Dictation on macOS and iOS, Gboard voice typing and ChromeOS dictation; the macOS speech recognizer was checked on a Mac.",
    "sources": [
@@ -1410,7 +1433,7 @@
     "value": 1.0,
     "text": "1 token"
    },
-   "line": "The same message costs 1.83 times as many tokens in Kannada on the tokenizer behind ChatGPT's GPT-4o to GPT-5 models.",
+   "line": "The same message costs 1.83 times as many tokens in Kannada with o200k, the tokenizer of GPT-4o, GPT-4.1 and the o-series.",
    "basis": "measured",
    "method": "Tokens for the 960 parallel WMT24++ segments, Kannada over English, counted with the public tokenizer (kannada-llm-bench). Price, speed and context use scale with tokens.",
    "sources": [
@@ -1421,7 +1444,8 @@
     }
    ],
    "notes": [
-    "Across 12 distinct public tokenizers (models that share a vocabulary count once) the ratio runs from 1.14 to 8.27.",
+    "Across 12 distinct public tokenizers (tokenizers with identical counts count once) the ratio runs from 1.14 to 8.27.",
+    "tiktoken 0.14 maps GPT-5 to o200k as well.",
     "Claude and Gemini are not measured: their tokenizers are not public and counting needs an API key.",
     "Answer quality in Kannada is not scored here; kannada-llm-bench has the test suite."
    ],
