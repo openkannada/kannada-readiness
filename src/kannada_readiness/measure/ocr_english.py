@@ -26,7 +26,7 @@ from pathlib import Path
 from PIL import Image
 
 from ..http import Client
-from .ocr_text import era, score_page, summary
+from .ocr_text import era, full_width, score_page, summary
 
 SITE = "https://en.wikisource.org"
 API = f"{SITE}/w/api.php"
@@ -277,13 +277,12 @@ def collect(client: Client, out: Path) -> None:
 
 
 def run(client: Client, pages: Path, tessdata: Path, images: Path, out: Path) -> None:
-    """Tesseract's English model (oem 1, psm 3, its defaults) on every control page, at the width the
-    Wikisource page view serves, 1280 pixels for most pages."""
+    """Tesseract's English model (oem 1, psm 3, its defaults) on every control page at 1280 pixels."""
     images.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in pages.read_text(encoding="utf-8").splitlines()]
     results = []
     for row in rows:
-        scan = Image.open(BytesIO(client.get(row["image_url"]))).convert("L")
+        scan = Image.open(BytesIO(client.get(full_width(row["image_url"])))).convert("L")
         path = images / f"{re.sub(r'\W+', '_', row['title'])[:140]}-{scan.width}.png"
         scan.save(path)
         text = subprocess.run(

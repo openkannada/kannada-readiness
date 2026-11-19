@@ -20,7 +20,7 @@ from .scorecard import build
 from .tasks import TASKS
 
 ROOT = Path(__file__).resolve().parents[2]
-MEASUREMENTS = ("gov-pdfs", "spelling", "ocr-english", "macos")
+MEASUREMENTS = ("gov-pdfs", "spelling", "ocr", "macos")
 
 
 def _dictionaries(ctx: Context) -> dict[str, Path]:
@@ -51,7 +51,7 @@ def measure(ctx: Context, name: str) -> None:
         d = _dictionaries(ctx)
         result = spelling.measure(ctx.download("wmt24pp"), d["kannada"], d["english"], d["open_kannada"])
         _write_json(ctx.data("spelling", "wmt24pp-false-alarms.json"), result)
-    elif name == "ocr-english":
+    elif name == "ocr":
         measure_ocr(ctx)
     elif name == "macos":
         if platform.system() != "Darwin":

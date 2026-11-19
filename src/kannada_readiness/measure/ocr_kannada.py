@@ -12,19 +12,16 @@ from __future__ import annotations
 
 import io
 import json
-import re
 import subprocess
 from pathlib import Path
 
 from PIL import Image
 
 from ..http import Client
-from .ocr_text import score_page, summary
+from .ocr_text import WIDTH, full_width, score_page, summary
 
 GOLD = "gold/pages.jsonl"
 PREDICTIONS = "results/predictions/{system}.jsonl"
-WIDTH = 1280
-THUMB_WIDTH = re.compile(r"/page(\d+)-\d+px-")
 
 
 def gold_pages(text: str) -> list[dict]:
@@ -32,13 +29,6 @@ def gold_pages(text: str) -> list[dict]:
     per book. Its degraded subset is left out, as faded and speckled scans."""
     rows = [json.loads(line) for line in text.splitlines() if line.strip()]
     return [r for r in rows if r["quality"] == "validated" and r["subset"] in ("modern", "old")]
-
-
-def full_width(url: str, width: int = WIDTH) -> str:
-    """The same page thumbnail at `width` pixels."""
-    if not THUMB_WIDTH.search(url):
-        raise ValueError(f"not a page thumbnail URL: {url}")
-    return THUMB_WIDTH.sub(rf"/page\1-{width}px-", url)
 
 
 def run(client: Client, pages: list[dict], tessdata: Path, model: str, images: Path, out: Path) -> None:

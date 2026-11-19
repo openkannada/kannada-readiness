@@ -117,7 +117,7 @@ NEXT = {
     ),
     "gov-pdf-search": (
         "Government PDF audit",
-        "Legacy text found and recovered from Karnataka government PDFs.",
+        "An audit of 552 government PDFs found which offices still publish legacy-coded text.",
         "/convert/",
     ),
     "dictation": (

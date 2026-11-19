@@ -15,7 +15,7 @@ uv run ruff check . && uv run ruff format --check .
 uvx reuse lint
 
 uv run kready tasks                            # the task ids
-uv run kready measure <name>                   # gov-pdfs, spelling, ocr-english, macos or all
+uv run kready measure <name>                   # gov-pdfs, spelling, ocr, macos or all
 uv run kready check-claims                     # refetch every claim's source page
 uv run kready run --quarter 2026-Q4 --edition 0
 uv run kready quarter 2026-Q4 --edition 0      # all of the above, in order

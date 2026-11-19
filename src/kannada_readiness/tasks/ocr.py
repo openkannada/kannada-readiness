@@ -36,7 +36,7 @@ def _task(subset: str) -> Callable[[Context], TaskResult]:
         pages = ocr_kannada.gold_pages(ctx.repo_file("ocr_benchmark", ocr_kannada.GOLD).decode("utf-8"))
         measured = json.loads(ctx.data("ocr-kannada", "scores.json").read_text(encoding="utf-8"))
         if measured["benchmark_ref"] != ctx.pins.repos["ocr_benchmark"].ref:
-            raise ValueError("data/ocr-kannada is from another benchmark ref; rerun kready measure ocr-english")
+            raise ValueError("data/ocr-kannada is from another benchmark ref; rerun kready measure ocr")
         kn, tuned = measured["stock"][subset], measured["open_kannada"][subset]
         en = json.loads(ctx.data("ocr-english", "scores.json").read_text(encoding="utf-8"))[subset]
         pin = ctx.pins.repos["ocr_benchmark"]
@@ -62,7 +62,7 @@ def _task(subset: str) -> Callable[[Context], TaskResult]:
             ],
             notes=[
                 f"On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets {native(ctx, pages, subset):.0%} "
-                "of words wrong, so the narrower scans are not what makes Kannada harder.",
+                "of words wrong, so for Kannada the narrower scans are not what makes it harder.",
                 f"Character error rate: Kannada {kn['cer']:.1%}, English {en['cer']:.1%}.",
                 f"95% intervals for word errors, resampling books: Kannada {kn['wer_95'][0]:.0%} to "
                 f"{kn['wer_95'][1]:.0%}, English {en['wer_95'][0]:.0%} to {en['wer_95'][1]:.0%}.",

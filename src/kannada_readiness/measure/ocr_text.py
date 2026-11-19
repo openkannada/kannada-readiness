@@ -19,6 +19,15 @@ QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "
 ANUSVARA_LOOKALIKE = re.compile(r"(?<=[ಀ-೥])[೦o]")
 LINE_END_HYPHEN = re.compile(r"(?<=\S)[-‐‑]\s*\n\s*(?=\S)")
 WHITESPACE = re.compile(r"\s+")
+WIDTH = 1280
+THUMB_WIDTH = re.compile(r"/page(\d+)-\d+px-")
+
+
+def full_width(url: str, width: int = WIDTH) -> str:
+    """The same page thumbnail at `width` pixels."""
+    if not THUMB_WIDTH.search(url):
+        raise ValueError(f"not a page thumbnail URL: {url}")
+    return THUMB_WIDTH.sub(rf"/page\1-{width}px-", url)
 
 
 def normalize(text: str) -> str:

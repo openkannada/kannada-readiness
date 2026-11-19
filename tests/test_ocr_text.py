@@ -3,8 +3,8 @@
 
 import json
 
-from kannada_readiness.measure.ocr_kannada import full_width, gold_pages
-from kannada_readiness.measure.ocr_text import era, normalize, score_page, summary
+from kannada_readiness.measure.ocr_kannada import gold_pages
+from kannada_readiness.measure.ocr_text import era, full_width, normalize, score_page, summary
 
 
 def test_eras_match_the_kannada_benchmark():
