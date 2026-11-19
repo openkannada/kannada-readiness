@@ -2,7 +2,7 @@
  "scorecard": "Kannada readiness scorecard",
  "edition": 0,
  "quarter": "2026-Q4",
- "generated_at": "2026-11-19T16:35:58Z",
+ "generated_at": "2026-11-19T16:54:04Z",
  "scale": "0 to 100 per task: 100 means the task is as easy in Kannada as in English.",
  "bands": [
   {
@@ -770,16 +770,16 @@
    "id": "ocr-print",
    "title": "OCR a printed page",
    "question": "How many words does free OCR get wrong on a page printed since 1950?",
-   "score": 15,
+   "score": 14,
    "kannada": {
     "value": 0.2656,
     "text": "27% of words wrong"
    },
    "english": {
-    "value": 0.0402,
+    "value": 0.038,
     "text": "4% of words wrong"
    },
-   "line": "Tesseract gets 27% of Kannada words wrong and 4% of English words, so Kannada needs 6.6 times the corrections.",
+   "line": "Tesseract gets 27% of Kannada words wrong and 4% of English words, so Kannada needs 7.0 times the corrections.",
    "basis": "measured",
    "method": "Tesseract 5 with its stock model and default page mode, on validated Wikisource pages read at 1280 pixels: 70 Kannada pages from 11 books (kannada-ocr-benchmark's gold set) and 40 English pages from 10 printed books, both scored the same way.",
    "sources": [
@@ -830,9 +830,9 @@
     }
    ],
    "notes": [
-    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 27% of words wrong, so the narrower scans are not what makes Kannada harder.",
+    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 27% of words wrong, so for Kannada the narrower scans are not what makes it harder.",
     "Character error rate: Kannada 6.0%, English 2.4%.",
-    "95% intervals for word errors, resampling books: Kannada 20% to 36%, English 2% to 7%.",
+    "95% intervals for word errors, resampling books: Kannada 20% to 36%, English 2% to 6%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."
    ],
    "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 22% of Kannada words wrong.",
@@ -860,11 +860,11 @@
     "english": {
      "pages": 40,
      "books": 10,
-     "cer": 0.024320457796852647,
-     "wer": 0.04021937842778794,
+     "cer": 0.02398267366078525,
+     "wer": 0.038025594149908595,
      "wer_95": [
-      0.019484808454425365,
-      0.06569893013210105
+      0.01575940639569243,
+      0.06476323119777158
      ]
     },
     "consumer_tools": [
@@ -907,7 +907,7 @@
     ]
    },
    "order": 6,
-   "score_exact": 15.14,
+   "score_exact": 14.32,
    "band": "Far behind"
   },
   {
@@ -974,7 +974,7 @@
     }
    ],
    "notes": [
-    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 49% of words wrong, so the narrower scans are not what makes Kannada harder.",
+    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 49% of words wrong, so for Kannada the narrower scans are not what makes it harder.",
     "Character error rate: Kannada 11.4%, English 1.4%.",
     "95% intervals for word errors, resampling books: Kannada 43% to 58%, English 3% to 6%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."
