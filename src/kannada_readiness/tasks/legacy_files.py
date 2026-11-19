@@ -24,7 +24,8 @@ def evaluate(ctx: Context) -> TaskResult:
         score=score,
         kannada=kannada,
         english=english,
-        line=f"{documented.count(t.kannada, t.platforms).capitalize()} common document tools convert Nudi or Baraha "
+        line=f"{documented.count(t.kannada, t.platforms).capitalize()} common document tools "
+        f"{documented.agree(t.kannada, 'converts', 'convert')} Nudi or Baraha "
         "text; an old English file opens in all of them.",
         basis="documented",
         method="Each tool's documentation, searched for a built-in legacy Kannada converter. "

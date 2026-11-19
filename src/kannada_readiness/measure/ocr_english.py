@@ -5,8 +5,7 @@
 
 kannada-ocr-benchmark scores Tesseract on validated Kannada Wikisource pages, split into modern
 print (1950 and later) and old print (1848 to 1948). This module builds the same split from
-validated English Wikisource books, shrinks the scans to the same spread of line pitch (pixels
-between text lines) as the Kannada scans of the same era so neither language gets sharper text, runs Tesseract's English model in the
+validated English Wikisource books, reads them at 1280 pixels as the Kannada pages are read, runs Tesseract's English model in the
 same page mode, and scores both languages with the same normalization (measure/ocr_text.py).
 """
 
@@ -24,11 +23,10 @@ from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 
-import numpy as np
 from PIL import Image
 
 from ..http import Client
-from .ocr_text import era, line_pitch, score_page, summary
+from .ocr_text import era, score_page, summary
 
 SITE = "https://en.wikisource.org"
 API = f"{SITE}/w/api.php"
@@ -278,29 +276,17 @@ def collect(client: Client, out: Path) -> None:
     out.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in pages), encoding="utf-8")
 
 
-def run(
-    client: Client, pages: Path, tessdata: Path, images: Path, out: Path, pitches: dict[str, float] | None = None
-) -> None:
-    """Tesseract's English model (oem 1, psm 3, its defaults) on every control page, at the
-    resolution Wikisource serves. With `pitches`, each scan is first shrunk until its line pitch
-    matches its planned Kannada line pitch; a scan already coarser is left as it is."""
+def run(client: Client, pages: Path, tessdata: Path, images: Path, out: Path) -> None:
+    """Tesseract's English model (oem 1, psm 3, its defaults) on every control page, at the width the
+    Wikisource page view serves, 1280 pixels for most pages."""
     images.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in pages.read_text(encoding="utf-8").splitlines()]
     results = []
     for row in rows:
         scan = Image.open(BytesIO(client.get(row["image_url"]))).convert("L")
-        record = {"title": row["title"]}
-        if pitches is not None:
-            pitch, target = line_pitch(np.asarray(scan)), pitches[row["title"]]
-            record |= {"line_pitch": pitch, "target_pitch": target}
-            if pitch > target > 0:
-                scan = scan.resize(
-                    (round(scan.width * target / pitch), round(scan.height * target / pitch)), Image.LANCZOS
-                )
         path = images / f"{re.sub(r'\W+', '_', row['title'])[:140]}-{scan.width}.png"
         scan.save(path)
-        record["width"] = scan.width
-        record["output"] = subprocess.run(
+        text = subprocess.run(
             [
                 *("tesseract", str(path), "stdout", "--tessdata-dir", str(tessdata)),
                 *("-l", "eng", "--oem", "1", "--psm", "3"),
@@ -309,32 +295,15 @@ def run(
             text=True,
             check=True,
         ).stdout
-        results.append(record)
+        results.append({"title": row["title"], "width": scan.width, "output": text})
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in results), encoding="utf-8")
-
-
-# A page the line-pitch match shrank below this share of its size was mostly mismeasured: the
-# autocorrelation locked onto twice the real line spacing.
-MIN_SHRINK = 0.4
-
-
-def kept(record: dict) -> bool:
-    pitch, target = record.get("line_pitch", 0), record.get("target_pitch", 0)
-    return not (pitch > target > 0 and target / pitch < MIN_SHRINK)
 
 
 def scores(pages: Path, outputs: Path) -> dict[str, dict]:
     """Error rates per era, scored as the Kannada side is."""
-    records = [json.loads(line) for line in outputs.read_text(encoding="utf-8").splitlines()]
-    hyp = {r["title"]: r["output"] for r in records if kept(r)}
+    hyp = {r["title"]: r["output"] for r in map(json.loads, outputs.read_text(encoding="utf-8").splitlines())}
     rows = [json.loads(line) for line in pages.read_text(encoding="utf-8").splitlines()]
     return {
-        name: summary(
-            [
-                score_page(r["book"], r["text"], hyp[r["title"]])
-                for r in rows
-                if r["subset"] == name and r["title"] in hyp
-            ]
-        )
+        name: summary([score_page(r["book"], r["text"], hyp[r["title"]]) for r in rows if r["subset"] == name])
         for name in ("modern", "old")
     }

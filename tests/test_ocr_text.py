@@ -2,12 +2,9 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 import json
-from collections import Counter
 
-import numpy as np
-
-from kannada_readiness.measure.ocr_kannada import gold_pages
-from kannada_readiness.measure.ocr_text import era, line_pitch, normalize, quantile_plan, score_page, summary
+from kannada_readiness.measure.ocr_kannada import full_width, gold_pages
+from kannada_readiness.measure.ocr_text import era, normalize, score_page, summary
 
 
 def test_eras_match_the_kannada_benchmark():
@@ -25,24 +22,34 @@ def test_scores_sum_errors_over_pages():
     assert (result["pages"], result["books"], result["wer"]) == (2, 2, 1 / 6)
 
 
-def test_quantile_plan_copies_the_kannada_spread():
-    plan = quantile_plan([500, 500, 500, 1280], [f"page {i}" for i in range(8)])
-    assert Counter(plan.values()) == {500: 6, 1280: 2}
-
-
-def test_gold_pages_keep_validated_pages_and_fold_degraded_into_their_era():
+def test_gold_pages_keep_validated_modern_and_old_pages():
     rows = [
-        {"id": "a", "quality": "validated", "year": 1967, "subset": "degraded"},
-        {"id": "b", "quality": "proofread", "year": 1900, "subset": "old"},
-        {"id": "c", "quality": "validated", "year": 1949, "subset": "old"},
-        {"id": "d", "quality": "validated", "year": 1900, "subset": "old"},
+        {"id": "a", "quality": "validated", "subset": "modern"},
+        {"id": "b", "quality": "proofread", "subset": "old"},
+        {"id": "c", "quality": "validated", "subset": "degraded"},
+        {"id": "d", "quality": "validated", "subset": "old"},
     ]
-    pages = gold_pages("\n".join(json.dumps(r) for r in rows))
-    assert [(p["id"], p["era"]) for p in pages] == [("a", "modern"), ("d", "old")]
+    assert [p["id"] for p in gold_pages("\n".join(json.dumps(r) for r in rows))] == ["a", "d"]
 
 
-def test_line_pitch_finds_the_spacing_of_text_lines():
-    page = np.full((400, 300), 255, dtype=np.uint8)
-    for top in range(20, 380, 24):
-        page[top : top + 10, 30:270] = 0
-    assert line_pitch(page) == 24
+def test_full_width_asks_for_the_same_page_at_1280_pixels():
+    url = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/B.pdf/page26-500px-B.pdf.jpg"
+    assert full_width(url) == "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/B.pdf/page26-1280px-B.pdf.jpg"
+
+
+def test_ocr_task_refuses_measurements_from_another_benchmark_ref(tmp_path):
+    from types import SimpleNamespace
+
+    import pytest
+
+    from kannada_readiness.tasks import ocr
+
+    (tmp_path / "ocr-kannada").mkdir()
+    (tmp_path / "ocr-kannada" / "scores.json").write_text(json.dumps({"benchmark_ref": "old"}))
+    ctx = SimpleNamespace(
+        repo_file=lambda pin, path: b"",
+        data=lambda *parts: tmp_path.joinpath(*parts),
+        pins=SimpleNamespace(repos={"ocr_benchmark": SimpleNamespace(ref="new")}),
+    )
+    with pytest.raises(ValueError, match="another benchmark ref"):
+        ocr.evaluate_print(ctx)

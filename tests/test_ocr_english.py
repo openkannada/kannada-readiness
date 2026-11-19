@@ -36,12 +36,3 @@ def test_only_long_english_printed_books_are_eligible():
     assert not eligible(book(type="collection"), 120)
     assert not eligible(book(language="fr"), 120)
     assert not eligible(book(title="Index:United States v. Trump superseding indictment.pdf"), 120)
-
-
-def test_pages_the_pitch_match_shrank_too_far_are_left_out():
-    from kannada_readiness.measure.ocr_english import kept
-
-    assert kept({"title": "a"})
-    assert kept({"line_pitch": 40, "target_pitch": 20})
-    assert not kept({"line_pitch": 60, "target_pitch": 20})
-    assert kept({"line_pitch": 15, "target_pitch": 20})

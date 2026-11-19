@@ -94,7 +94,7 @@ def evaluate(ctx: Context) -> TaskResult:
         kannada=Side(round(share, 4), f"{len(passing)} of {len(pool)} fonts"),
         english=Side(1.0, "every Latin font"),
         line=f"{len(passing)} of {len(pool)} free Kannada fonts render every modern letter, including "
-        f"{google_passing} of {len(google)} on Google Fonts, where English has {latin_families:,} families.",
+        f"{google_passing} of {len(google)} on Google Fonts.",
         basis="measured",
         method=f"fontqa shapes {len(cases):,} modern syllables, vowels and conjuncts with HarfBuzz. A font fails if "
         "any upright style has a missing glyph, a dotted circle, a broken conjunct or arkavattu, or draws 2 "
@@ -102,6 +102,7 @@ def evaluate(ctx: Context) -> TaskResult:
         sources=[Source("fontqa results in kannadi", pin.url, pin.ref), Source("Google Fonts catalog", GOOGLE_FONTS)],
         notes=[
             f"Fail: {', '.join(broken)}.",
+            f"Choice is a separate gap: Google Fonts has {len(google)} Kannada families and {latin_families:,} Latin ones.",
             "Rare and old letters (ಱ, ೞ, ೝ, ೳ, U+0CDC, vocalic L) are left out; of the fonts tested, only Nanni "
             "has them all.",
             "An English writer gets every Latin font; Google Fonts' Latin subset covers the English alphabet by definition.",

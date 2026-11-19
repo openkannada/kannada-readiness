@@ -15,7 +15,7 @@ from pathlib import Path
 from . import claims, report
 from .context import Context
 from .http import Client
-from .measure import gov_pdfs, ocr_english, ocr_kannada, ocr_text, spelling
+from .measure import gov_pdfs, ocr_english, ocr_kannada, spelling
 from .scorecard import build
 from .tasks import TASKS
 
@@ -68,32 +68,34 @@ def measure(ctx: Context, name: str) -> None:
         raise ValueError(f"unknown measurement {name}")
 
 
+KANNADA_MODELS = {"stock": ("tesseract_kan", "kan"), "open_kannada": ("tesseract_kan_open_kannada", "kan_ft_ofl3")}
+
+
 def measure_ocr(ctx: Context) -> None:
-    """The English control at the resolution Wikisource serves, and 2 checks on resolution: the real
-    width of every Kannada scan, and the English control shrunk to the Kannada scans' line pitch.
-    The page collection is kept once written, so the English baseline stays fixed."""
-    folder = ctx.data("ocr-english")
-    folder.mkdir(parents=True, exist_ok=True)
-    pages = ocr_kannada.gold_pages(ctx.repo_file("ocr_benchmark", ocr_kannada.GOLD).decode("utf-8"))
-    widths_file = folder / "kannada-widths.json"
-    if not widths_file.exists():
-        clone = ctx.pins.repos["ocr_benchmark"].clone
-        _write_json(widths_file, ocr_kannada.widths(pages, ctx.cached, ctx.root / clone / "data" / "images"))
-    if not (folder / "pages.jsonl").exists():
-        ocr_english.collect(ctx.cached, folder / "pages.jsonl")
-    english = [json.loads(line) for line in (folder / "pages.jsonl").read_text(encoding="utf-8").splitlines()]
-    kannada = ocr_kannada.line_pitches(pages)
-    plan: dict[str, float] = {}
-    for name in ("modern", "old"):
-        plan |= ocr_text.quantile_plan(kannada[name], [r["title"] for r in english if r["subset"] == name])
+    """Both languages read by Tesseract at 1280 pixels: the English control (its page collection is
+    kept once written, so the baseline stays fixed) and the Kannada gold pages, with the stock model
+    and Open Kannada's fine-tune."""
+    english = ctx.data("ocr-english")
+    english.mkdir(parents=True, exist_ok=True)
+    if not (english / "pages.jsonl").exists():
+        ocr_english.collect(ctx.cached, english / "pages.jsonl")
     tessdata = ctx.download("tesseract_eng").parent
-    images = ctx.root / "cache" / "ocr-english"
-    native, matched = folder / "outputs.jsonl", folder / "outputs-matched-pitch.jsonl"
-    ocr_english.run(ctx.cached, folder / "pages.jsonl", tessdata, images, native)
-    ocr_english.run(ctx.cached, folder / "pages.jsonl", tessdata, images, matched, pitches=plan)
-    result = ocr_english.scores(folder / "pages.jsonl", native)
-    result["matched_pitch"] = ocr_english.scores(folder / "pages.jsonl", matched)
-    _write_json(folder / "scores.json", result)
+    ocr_english.run(
+        ctx.cached, english / "pages.jsonl", tessdata, ctx.root / "cache" / "ocr-english", english / "outputs.jsonl"
+    )
+    _write_json(english / "scores.json", ocr_english.scores(english / "pages.jsonl", english / "outputs.jsonl"))
+
+    kannada = ctx.data("ocr-kannada")
+    kannada.mkdir(parents=True, exist_ok=True)
+    pages = ocr_kannada.gold_pages(ctx.repo_file("ocr_benchmark", ocr_kannada.GOLD).decode("utf-8"))
+    result = {}
+    for name, (download, model) in KANNADA_MODELS.items():
+        out = kannada / f"outputs-{name}.jsonl"
+        ocr_kannada.run(
+            ctx.cached, pages, ctx.download(download).parent, model, ctx.root / "cache" / "ocr-kannada", out
+        )
+        result[name] = ocr_kannada.scores(pages, out.read_text(encoding="utf-8"))
+    _write_json(kannada / "scores.json", result | {"benchmark_ref": ctx.pins.repos["ocr_benchmark"].ref})
 
 
 def _write_json(path: Path, data: object) -> None:
