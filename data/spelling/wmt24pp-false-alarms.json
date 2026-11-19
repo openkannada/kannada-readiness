@@ -1,0 +1,72 @@
+{
+ "segments": 960,
+ "english": {
+  "tokens": 31985,
+  "types": 6930,
+  "rejected_tokens": 881,
+  "rejected_share": 0.027544161325621385,
+  "top_rejected": [
+   "Cohren",
+   "Nyssi",
+   "Kayel",
+   "Thassalin",
+   "Tenuk",
+   "Eirwen",
+   "Nemic",
+   "TeaganAir",
+   "Craith",
+   "Siso",
+   "Greggs",
+   "lol",
+   "crypto",
+   "DCU",
+   "MLS"
+  ]
+ },
+ "kannada": {
+  "tokens": 23113,
+  "types": 9988,
+  "rejected_tokens": 10119,
+  "rejected_share": 0.43780556396832954,
+  "top_rejected": [
+   "ಅನ್ನು",
+   "ಆದ್ದರಿಂದ",
+   "ತುಂಬಾ",
+   "ಎಲ್ಲಾ",
+   "ಕೊಹ್ರೆನ್",
+   "ಹೇಳಿದರು",
+   "ನಿಜವಾಗಿಯೂ",
+   "ಎಂಬುದನ್ನು",
+   "ರ",
+   "ರಲ್ಲಿ",
+   "ಥಸ್ಸಾಲಿನ್",
+   "ಮೊದಲ",
+   "ಬಿಯರ್",
+   "ಕಯೆಲ್",
+   "ಮಾಡಬಹುದು"
+  ]
+ },
+ "kannada_open_kannada": {
+  "tokens": 23113,
+  "types": 9988,
+  "rejected_tokens": 5028,
+  "rejected_share": 0.21753991260329686,
+  "top_rejected": [
+   "ಕೊಹ್ರೆನ್",
+   "ರಲ್ಲಿ",
+   "ಥಸ್ಸಾಲಿನ್",
+   "ಬಿಯರ್",
+   "ಕಯೆಲ್",
+   "ಹಾಗಾಗಿ",
+   "ಇನ್ನಷ್ಟು",
+   "ಎಂದಿಗೂ",
+   "ನಿಸ್ಸಿ",
+   "ಐವರಿ",
+   "ಈಗಾಗಲೇ",
+   "ಟೆನುಕ್",
+   "ಮಿಲಿಯನ್",
+   "ಬಹಳಷ್ಟು",
+   "ಐರ್ವೆನ್"
+  ]
+ }
+}
