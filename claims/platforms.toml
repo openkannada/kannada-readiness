@@ -1,0 +1,486 @@
+# Platform facts behind the documented tasks. 1 row per platform and capability.
+# kannada, english: yes, partial, no or unclear. Unclear rows are listed but not scored.
+# source: the vendor page, or the local check that shows it. quote: an exact phrase from it,
+# or "absent from list" when the full list was read and has no Kannada.
+
+[[claim]]
+capability = "legacy_files"
+platform = "Microsoft Word"
+kannada = "no"
+english = "yes"
+source = "https://support.microsoft.com/en-us/office/editor-s-spelling-grammar-and-refinement-availability-by-language-ecd60e9f-6b2e-4070-b30c-42efa6cff55a"
+quote = "absent from search"
+checked = "2026-11-19"
+note = "Absence of documentation, not a positive statement from the vendor; general web search found only third-party converters (CIS India, Baraha's own tool, ascii2unicode). No vendor page found on legacy-font conversion; searched. Word has no documented Nudi/Baraha-to-Unicode converter."
+
+[[claim]]
+capability = "legacy_files"
+platform = "LibreOffice"
+kannada = "no"
+english = "yes"
+source = "https://help.libreoffice.org/"
+quote = "absent from search"
+checked = "2026-11-19"
+note = "Absence of documentation, not a positive statement from the vendor; general web search found only third-party converters (CIS India, Baraha's own tool, ascii2unicode). No legacy Kannada font conversion documented (Writer has none; searched)."
+
+[[claim]]
+capability = "legacy_files"
+platform = "Google Docs"
+kannada = "no"
+english = "yes"
+source = "https://support.google.com/docs/"
+quote = "absent from search"
+checked = "2026-11-19"
+note = "Absence of documentation, not a positive statement from the vendor; general web search found only third-party converters (CIS India, Baraha's own tool, ascii2unicode). No documented legacy Kannada font conversion; searched."
+
+[[claim]]
+capability = "legacy_files"
+platform = "Apple Pages"
+kannada = "no"
+english = "yes"
+source = "https://support.apple.com/guide/pages/welcome/mac"
+quote = "absent from search"
+checked = "2026-11-19"
+note = "Absence of documentation, not a positive statement from the vendor; general web search found only third-party converters (CIS India, Baraha's own tool, ascii2unicode). No documented legacy Kannada font conversion; searched."
+
+[[claim]]
+capability = "legacy_files"
+platform = "Adobe Acrobat"
+kannada = "no"
+english = "yes"
+source = "https://helpx.adobe.com/acrobat/"
+quote = "absent from search"
+checked = "2026-11-19"
+note = "Absence of documentation, not a positive statement from the vendor; general web search found only third-party converters (CIS India, Baraha's own tool, ascii2unicode). No documented legacy Kannada font conversion; searched."
+
+[[claim]]
+capability = "keyboard"
+platform = "Windows 11"
+kannada = "yes"
+english = "yes"
+source = "https://learn.microsoft.com/en-us/globalization/input/kannada-ime"
+quote = "Windows includes an Input Method Editor and keyboard layouts"
+checked = "2026-11-19"
+note = "Kannada keyboard layout KLID 0000044B (learn.microsoft.com/en-us/globalization/windows-keyboard-layouts lists Kannada). Official KGP/Nudi not mentioned; IME is phonetic plus Kannada layout. English implied by 101-105 key keyboard base."
+
+[[claim]]
+capability = "keyboard"
+platform = "ChromeOS"
+kannada = "yes"
+english = "yes"
+source = "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/ui/base/ime/ash/input_method_util.cc"
+quote = "IDS_IME_NAME_KEYBOARD_KANNADA_PHONETIC"
+checked = "2026-11-19"
+note = "Kannada Phonetic is a built-in ChromeOS input method (Chromium source; Google's help page lists no layouts). No InScript or KGP found."
+
+[[claim]]
+capability = "keyboard"
+platform = "Ubuntu desktop (GNOME, IBus + m17n)"
+kannada = "yes"
+english = "yes"
+source = "https://sources.debian.org/api/src/m17n-db/1.8.10-1/MIM/"
+quote = "kn-kgp.mim"
+checked = "2026-11-19"
+note = "Debian m17n-db ships kn-kgp, kn-inscript, kn-inscript2, kn-itrans, kn-optitransv2, kn-typewriter (Ubuntu inherits Debian package). KGP is present. Not verified that GNOME Settings lists each by name; settle with ibus-m17n installed and Settings > Keyboard > Add Input Source."
+
+[[claim]]
+capability = "keyboard"
+platform = "Android (Gboard)"
+kannada = "yes"
+english = "yes"
+source = "https://support.google.com/gboard/answer/6380730?hl=en&co=GENIE.Platform%3DAndroid"
+quote = "Kannada, Transliteration"
+checked = "2026-11-19"
+note = "Gboard list has Kannada (Kannada script), Kannada Latin, Kannada Transliteration. No KGP/Nudi named."
+
+[[claim]]
+capability = "keyboard"
+platform = "iOS/iPadOS 27"
+kannada = "yes"
+english = "yes"
+source = "https://www.apple.com/ios/feature-availability/"
+quote = "Kannada (InScript)"
+checked = "2026-11-19"
+note = "QuickType Keyboard Language Support lists Kannada (Alphabetic), (InScript), (Transliteration). No KGP/Nudi."
+
+[[claim]]
+capability = "keyboard"
+platform = "macOS 27"
+kannada = "yes"
+english = "yes"
+source = "data/local/macos.json"
+quote = "com.apple.keylayout.Kannada"
+checked = "2026-11-19"
+note = "Checked with scripts/macos-probe.swift on macOS 27.0.1: Kannada, Kannada QWERTY and Kannada transliteration are installed; none is KGP."
+
+[[claim]]
+capability = "keyboard_kgp"
+platform = "Windows 11"
+short = "Windows"
+kannada = "no"
+english = "yes"
+source = "https://learn.microsoft.com/en-us/globalization/input/kannada-ime"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "The Kannada IME and the Kannada layout; neither is KGP. English counterpart: QWERTY, built in everywhere."
+
+[[claim]]
+capability = "keyboard_kgp"
+platform = "macOS 27"
+short = "macOS"
+kannada = "no"
+english = "yes"
+source = "data/local/macos.json"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Kannada, Kannada QWERTY and transliteration are installed; none is KGP. English counterpart: QWERTY, built in everywhere."
+
+[[claim]]
+capability = "keyboard_kgp"
+platform = "ChromeOS"
+short = "ChromeOS"
+kannada = "no"
+english = "yes"
+source = "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/ui/base/ime/ash/input_method_util.cc"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Kannada Phonetic only. English counterpart: QWERTY, built in everywhere."
+
+[[claim]]
+capability = "keyboard_kgp"
+platform = "Ubuntu desktop (GNOME, IBus + m17n)"
+short = "Ubuntu"
+kannada = "yes"
+english = "yes"
+source = "https://sources.debian.org/api/src/m17n-db/1.8.10-1/MIM/"
+quote = "kn-kgp.mim"
+checked = "2026-11-19"
+note = "m17n-db ships kn-kgp.mim. English counterpart: QWERTY, built in everywhere."
+
+[[claim]]
+capability = "keyboard_kgp"
+platform = "Android (Gboard)"
+short = "Android"
+kannada = "no"
+english = "yes"
+source = "https://support.google.com/gboard/answer/6380730?hl=en&co=GENIE.Platform%3DAndroid"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Kannada, Kannada Latin and transliteration; no KGP. English counterpart: QWERTY, built in everywhere."
+
+[[claim]]
+capability = "keyboard_kgp"
+platform = "iOS/iPadOS 27"
+short = "iOS"
+kannada = "no"
+english = "yes"
+source = "https://www.apple.com/ios/feature-availability/"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Alphabetic, InScript and transliteration; no KGP. English counterpart: QWERTY, built in everywhere."
+
+[[claim]]
+capability = "spell_check"
+platform = "Microsoft Word / Microsoft 365 (Editor)"
+kannada = "yes"
+english = "yes"
+source = "https://support.microsoft.com/en-us/office/editor-s-spelling-grammar-and-refinement-availability-by-language-ecd60e9f-6b2e-4070-b30c-42efa6cff55a"
+quote = "Kannada | ● | ◌ | ◌"
+checked = "2026-11-19"
+note = "Columns are Spell check, Grammar check, Writing refinements: spell check only. Whether proofing tools download needs a language accessory pack is not in this page."
+
+[[claim]]
+capability = "spell_check"
+platform = "Windows 11 system spell checker"
+kannada = "unclear"
+english = "yes"
+source = "https://support.microsoft.com/en-us/accessibility/windows/enable-text-suggestions-in-windows"
+quote = "Multilingual text suggestions"
+checked = "2026-11-19"
+note = "No official Microsoft language list found for OS-level spell check. Settle by typing Kannada in Notepad with Kannada keyboard active."
+
+[[claim]]
+capability = "spell_check"
+platform = "Google Docs"
+kannada = "no"
+english = "yes"
+source = "https://support.google.com/docs/answer/57859?hl=en&co=GENIE.Platform%3DDesktop"
+quote = "Spelling and grammar suggestions are available in English, Spanish, French, German, Portuguese, and Italian"
+checked = "2026-11-19"
+note = "Help lists six languages only (page may be dated). Kannada voice and OCR are separate features. Settle by typing Kannada in Docs."
+
+[[claim]]
+capability = "spell_check"
+platform = "Gboard (Android)"
+kannada = "unclear"
+english = "yes"
+source = "https://support.google.com/gboard/answer/6380730?hl=en&co=GENIE.Platform%3DAndroid"
+quote = "Kannada, Kannada"
+checked = "2026-11-19"
+note = "Kannada keyboard exists; Gboard help gives no spell check language list. Settle with a device test."
+
+[[claim]]
+capability = "spell_check"
+platform = "LibreOffice default install"
+kannada = "partial"
+english = "yes"
+source = "https://github.com/LibreOffice/dictionaries/tree/master/kn_IN"
+quote = "kn_IN.dic"
+checked = "2026-11-19"
+note = "Official LibreOffice dictionaries repo has kn_IN spelling and hyphenation (Hunspell, derived from Harisha M G Firefox add-on). Whether the current installer bundles it by default is not documented; check Tools > Options > Language Settings > Writing Aids on a fresh install."
+
+[[claim]]
+capability = "spell_check"
+platform = "Firefox (default dictionaries)"
+kannada = "partial"
+english = "yes"
+source = "https://addons.mozilla.org/api/v5/addons/addon/kannada-spell-checker/"
+quote = "Kannada Spell Checker"
+checked = "2026-11-19"
+note = "Not a default dictionary: a community add-on (type dictionary, v2.0.1.2, by Harisha M G, 2024) exists on addons.mozilla.org. Needs install."
+
+[[claim]]
+capability = "spell_check"
+platform = "macOS 27 system spell checker"
+kannada = "no"
+english = "yes"
+source = "data/local/macos.json"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "scripts/macos-probe.swift on macOS 27.0.1: the system spell checker has 10 English variants and no Kannada."
+
+[[claim]]
+capability = "ocr"
+platform = "Google Lens"
+kannada = "unclear"
+english = "yes"
+source = "https://support.google.com/websearch/answer/16577498?hl=en"
+quote = "Kannada"
+checked = "2026-11-19"
+note = "The page is the Google app for desktop supported-languages list, not a Lens-specific OCR list; secondary. Settle by pointing Lens at Kannada text."
+
+[[claim]]
+capability = "ocr"
+platform = "Apple Live Text (iOS 27)"
+kannada = "no"
+english = "yes"
+source = "https://www.apple.com/ios/feature-availability/"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Live Text list has Thai, Korean, Japanese, Chinese, Latin-script languages; no Hindi or Kannada."
+
+[[claim]]
+capability = "ocr"
+platform = "Apple Live Text (macOS 27)"
+kannada = "no"
+english = "yes"
+source = "https://www.apple.com/macos/feature-availability/"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Live Text section has no Kannada, consistent with local Vision measurement."
+
+[[claim]]
+capability = "ocr"
+platform = "Windows OCR (Windows.Media.Ocr, Snipping Tool, Photos)"
+kannada = "unclear"
+english = "yes"
+source = "https://learn.microsoft.com/en-us/windows/powertoys/text-extractor"
+quote = "Language.OCR*"
+checked = "2026-11-19"
+note = "Microsoft gives no static language list, only Get-WindowsCapability -Online | Language.OCR* and OcrEngine.AvailableRecognizerLanguages. Secondary sources say about 25 Latin/CJK/Cyrillic languages, no Indic. Settle by running those commands on Windows 11."
+
+[[claim]]
+capability = "ocr"
+platform = "Microsoft OneNote"
+kannada = "unclear"
+english = "yes"
+source = "https://support.microsoft.com/en-us/office/copy-text-from-pictures-and-file-printouts-using-ocr-in-onenote-93a70a2f-ebcd-42dc-9f0b-19b09fd775b4"
+quote = "Copy Text from Picture"
+checked = "2026-11-19"
+note = "Official page names no language list. Settle with a Kannada image in OneNote desktop."
+
+[[claim]]
+capability = "ocr"
+platform = "Google Drive (open as Google Docs OCR)"
+kannada = "yes"
+english = "yes"
+source = "https://support.google.com/drive/answer/176692?hl=en&co=GENIE.Platform%3DDesktop"
+quote = "Kannada"
+checked = "2026-11-19"
+note = "Kannada is in the page's Supported languages list. Auto-detects language; image under 2 MB, text at least 10 px."
+
+[[claim]]
+capability = "screen_reader"
+platform = "Windows 11 Narrator"
+short = "Windows"
+kannada = "no"
+english = "yes"
+source = "https://support.microsoft.com/en-us/windows/appendix-a-supported-languages-and-voices-4486e345-7730-53da-fcfe-55cc64300f01"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Narrator Appendix A (voices tables) has English and Tamil, Hindi, Telugu but no Kannada. Fetched page text; grep for Kannada empty."
+
+[[claim]]
+capability = "screen_reader"
+platform = "iOS/iPadOS 27 VoiceOver"
+short = "iOS"
+kannada = "yes"
+english = "yes"
+source = "https://www.apple.com/ios/feature-availability/"
+quote = "Accessibility: VoiceOver, Live Speech, Read & Speak"
+checked = "2026-11-19"
+note = "Kannada appears in that row's language list (row also covers Live Speech and Read and Speak). Voice download is free in Settings."
+
+[[claim]]
+capability = "screen_reader"
+platform = "Android TalkBack (Speech Services by Google)"
+short = "Android"
+kannada = "yes"
+english = "yes"
+source = "https://support.google.com/accessibility/android/answer/11101402?hl=en"
+quote = "Kannada (India)"
+checked = "2026-11-19"
+note = "Listed under 'Google Text-to-Speech languages that TalkBack currently supports'; English (India) etc also listed. Page notes some devices may not support all languages."
+
+[[claim]]
+capability = "screen_reader"
+platform = "ChromeOS ChromeVox"
+short = "ChromeOS"
+kannada = "unclear"
+english = "yes"
+source = "https://support.google.com/chromebook/answer/7031755?hl=en"
+quote = "chooses a voice based on the language you"
+checked = "2026-11-19"
+note = "Help says ChromeVox picks a voice by Chromebook language and lets you choose another; no language list. Settle by checking ChromeOS Settings > Text-to-speech > Voices for Kannada."
+
+[[claim]]
+capability = "screen_reader"
+platform = "Linux Orca (eSpeak NG)"
+short = "Linux"
+kannada = "yes"
+english = "yes"
+source = "https://raw.githubusercontent.com/espeak-ng/espeak-ng/master/docs/languages.md"
+quote = "`kn`"
+checked = "2026-11-19"
+note = "eSpeak NG language list has Kannada (kn, Dravidian). English listed too. Voice quality is robotic; Orca uses speech-dispatcher with eSpeak NG on Ubuntu."
+
+[[claim]]
+capability = "screen_reader"
+platform = "macOS 27 VoiceOver"
+short = "macOS"
+kannada = "yes"
+english = "yes"
+source = "data/local/macos.json"
+quote = "Soumya kn_IN"
+checked = "2026-11-19"
+note = "scripts/macos-probe.swift on macOS 27.0.1 finds the Kannada voice Soumya, which VoiceOver can use."
+
+[[claim]]
+capability = "dictation"
+platform = "Windows 11 voice typing (Win+H)"
+short = "Windows"
+kannada = "no"
+english = "yes"
+source = "https://support.microsoft.com/en-us/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc-fec94565-c4bd-329d-e59a-af033fa5689f"
+quote = "These languages support voice typing in Windows 11"
+checked = "2026-11-19"
+note = "List includes English (UK/US), Hindi, Marathi, Tamil (India), Telugu, Gujarati; no Kannada."
+
+[[claim]]
+capability = "dictation"
+platform = "macOS 27 Dictation"
+short = "macOS"
+kannada = "no"
+english = "yes"
+source = "https://www.apple.com/macos/feature-availability/"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Dictation sections (including On-Device and Modeless) have no Kannada. On macOS 27.0.1 the speech recognizer has 13 English locales and no Kannada (data/local/macos.json)."
+
+[[claim]]
+capability = "dictation"
+platform = "iOS/iPadOS 27 Dictation"
+short = "iOS"
+kannada = "no"
+english = "yes"
+source = "https://www.apple.com/ios/feature-availability/"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Dictation list has Hindi (India), English (India) etc; no Kannada. Same for On-Device Dictation."
+
+[[claim]]
+capability = "dictation"
+platform = "Android Gboard voice typing"
+short = "Android"
+kannada = "yes"
+english = "yes"
+source = "https://india.googleblog.com/2017/08/type-less-talk-more-in-eight-indian.html"
+quote = "Kannada"
+checked = "2026-11-19"
+note = "Google India blog, August 2017: voice typing in Gboard on Android for 8 Indian languages, Kannada among them. Gboard's current help names no languages; recheck on a device."
+
+[[claim]]
+capability = "dictation"
+platform = "ChromeOS dictation"
+short = "ChromeOS"
+kannada = "unclear"
+english = "yes"
+source = "https://support.google.com/chromebook/answer/12001244?hl=en"
+quote = "Speech won't work if the spoken language doesn't match the device language"
+checked = "2026-11-19"
+note = "No language list. Settle by enabling Kannada as ChromeOS language and testing dictation. Related: Google Docs voice typing does list Kannada (Chrome)."
+
+[[claim]]
+capability = "translation"
+platform = "Google Translate"
+short = "Google"
+kannada = "yes"
+english = "yes"
+source = "https://support.google.com/translate/answer/6142474?hl=en&co=GENIE.Platform%3DAndroid"
+quote = "Kannada"
+checked = "2026-11-19"
+note = "Consumer main language list page not fetched (404/403 via fetch). Live translate help list has Kannada; Cloud Translation docs (docs.cloud.google.com/translate/docs/languages) list kn. Treat as yes."
+
+[[claim]]
+capability = "translation"
+platform = "Microsoft Translator"
+short = "Microsoft"
+kannada = "yes"
+english = "yes"
+source = "https://learn.microsoft.com/en-us/azure/ai-services/translator/language-support"
+quote = "Kannada | `kn` | ✔"
+checked = "2026-11-19"
+note = "Azure Translator cloud text and document translation, LLM translation yes, transliteration kn Knda<->Latn. Consumer Translator app list not fetched."
+
+[[claim]]
+capability = "translation"
+platform = "DeepL"
+short = "DeepL"
+kannada = "no"
+english = "yes"
+source = "https://developers.deepl.com/docs/getting-started/supported-languages"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Developer docs language data runs Japanese, Javanese, Kapampangan, Kazakh with no Kannada. Malayalam, Tamil, Telugu also present as listed (Tamil/Telugu/Malayalam yes). Support-center page returned 403 to the fetcher."
+
+[[claim]]
+capability = "translation"
+platform = "Apple Translate (iOS 27 and macOS 27)"
+short = "Apple"
+kannada = "no"
+english = "yes"
+source = "https://www.apple.com/ios/feature-availability/"
+quote = "absent from list"
+checked = "2026-11-19"
+note = "Translate App and System-Wide Translation lists include Hindi, Thai, Vietnamese but no Kannada."
+
+[[claim]]
+capability = "translation"
+platform = "Firefox built-in translation"
+short = "Firefox"
+kannada = "yes"
+english = "yes"
+source = "https://www.firefox.com/en-GB/features/translate/"
+quote = "Kannada"
+checked = "2026-11-19"
+note = "Listed in 'languages currently supported by the Firefox Translations feature'; on-device. Page lists English."
