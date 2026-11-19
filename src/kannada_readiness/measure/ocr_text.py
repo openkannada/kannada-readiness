@@ -15,7 +15,7 @@ from rapidfuzz.distance import Levenshtein
 
 NORMALIZATION = "nfc-zw-anusvara-quotes-v1"
 ZERO_WIDTH = dict.fromkeys(map(ord, "​‌‍⁠﻿­"))
-QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
+QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-"})
 ANUSVARA_LOOKALIKE = re.compile(r"(?<=[ಀ-೥])[೦o]")
 LINE_END_HYPHEN = re.compile(r"(?<=\S)[-‐‑]\s*\n\s*(?=\S)")
 WHITESPACE = re.compile(r"\s+")

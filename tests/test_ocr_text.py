@@ -12,8 +12,8 @@ def test_eras_match_the_kannada_benchmark():
 
 
 def test_one_normalization_for_both_languages():
-    assert normalize("“Good” govern-\nment — done") == '"Good" government - done'
-    assert normalize("“ಕನ್ನಡ” ಸ೦ಘ") == '"ಕನ್ನಡ" ಸಂಘ'
+    assert normalize("\u201cGood\u201d govern-\nment \u2014 done") == '"Good" government - done'
+    assert normalize("\u201cಕನ್ನಡ\u201d ಸ೦ಘ") == '"ಕನ್ನಡ" ಸಂಘ'
 
 
 def test_scores_sum_errors_over_pages():
