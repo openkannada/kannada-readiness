@@ -2,7 +2,7 @@
  "scorecard": "Kannada readiness scorecard",
  "edition": 0,
  "quarter": "2026-Q4",
- "generated_at": "2026-11-19T16:13:09Z",
+ "generated_at": "2026-11-19T16:35:58Z",
  "scale": "0 to 100 per task: 100 means the task is as easy in Kannada as in English.",
  "bands": [
   {
@@ -85,6 +85,14 @@
    "tesseract_eng": {
     "url": "https://github.com/tesseract-ocr/tessdata_best/raw/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eng.traineddata",
     "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+   },
+   "tesseract_kan": {
+    "url": "https://github.com/tesseract-ocr/tessdata_best/raw/9ddc24e750eec0994223a9edc3fcb434a2244f3b/kan.traineddata",
+    "sha256": "6f195e0f33f0ec5118c97eff777ed70ac453d67c32bf06a43f79dab875f8ebfe"
+   },
+   "tesseract_kan_open_kannada": {
+    "url": "https://github.com/openkannada/kannada-ocr/releases/download/v0.2.0/kan_ft_ofl3.traineddata",
+    "sha256": "a4fc2be41bda405b792dcdf50c9a9ec84a64f241e997a52dedf108d93ee5a922"
    }
   },
   "live": [
@@ -466,7 +474,7 @@
     "value": 1.0,
     "text": "every Latin font"
    },
-   "line": "27 of 37 free Kannada fonts render every modern letter, including 11 of 11 on Google Fonts, where English has 1,840 families.",
+   "line": "27 of 37 free Kannada fonts render every modern letter, including 11 of 11 on Google Fonts.",
    "basis": "measured",
    "method": "fontqa shapes 1,851 modern syllables, vowels and conjuncts with HarfBuzz. A font fails if any upright style has a missing glyph, a dotted circle, a broken conjunct or arkavattu, or draws 2 different strings the same.",
    "sources": [
@@ -483,6 +491,7 @@
    ],
    "notes": [
     "Fail: Cheluvi, Gubbi, Kanishka, Kannada Pixel, Karnata Bandipur, Karnata F Kittel, Karnata German Mission Press, Nishchaya, Nudi Unicode fonts (KaGaPa), Sriraju.",
+    "Choice is a separate gap: Google Fonts has 11 Kannada families and 1,840 Latin ones.",
     "Rare and old letters (ಱ, ೞ, ೝ, ೳ, U+0CDC, vocalic L) are left out; of the fonts tested, only Nanni has them all.",
     "An English writer gets every Latin font; Google Fonts' Latin subset covers the English alphabet by definition."
    ],
@@ -761,23 +770,28 @@
    "id": "ocr-print",
    "title": "OCR a printed page",
    "question": "How many words does free OCR get wrong on a page printed since 1950?",
-   "score": 13,
+   "score": 15,
    "kannada": {
-    "value": 0.3152,
-    "text": "32% of words wrong"
+    "value": 0.2656,
+    "text": "27% of words wrong"
    },
    "english": {
     "value": 0.0402,
     "text": "4% of words wrong"
    },
-   "line": "Tesseract gets 32% of Kannada words wrong and 4% of English words, so Kannada needs 7.8 times the corrections.",
+   "line": "Tesseract gets 27% of Kannada words wrong and 4% of English words, so Kannada needs 6.6 times the corrections.",
    "basis": "measured",
-   "method": "Tesseract 5 with its stock model, default page mode, on validated Wikisource pages at the resolution Wikisource serves: 98 Kannada pages from 12 books (kannada-ocr-benchmark) and 40 English pages from 10 printed books, both scored the same way.",
+   "method": "Tesseract 5 with its stock model and default page mode, on validated Wikisource pages read at 1280 pixels: 70 Kannada pages from 11 books (kannada-ocr-benchmark's gold set) and 40 English pages from 10 printed books, both scored the same way.",
    "sources": [
     {
-     "label": "kannada-ocr-benchmark gold pages and Tesseract outputs",
+     "label": "kannada-ocr-benchmark gold pages",
      "url": "https://github.com/openkannada/kannada-ocr-benchmark/tree/fceb56b893e9e9ab56a66517ae342c25d2854c8c",
      "ref": "fceb56b893e9e9ab56a66517ae342c25d2854c8c"
+    },
+    {
+     "label": "Kannada outputs at 1280 pixels",
+     "url": "data/ocr-kannada/",
+     "ref": "2026-11-19"
     },
     {
      "label": "English Wikisource control pages",
@@ -816,31 +830,31 @@
     }
    ],
    "notes": [
-    "Resolution does not explain the gap: Kannada pages scanned 1200 pixels wide or more get 39% of words wrong, narrower ones 30%. English pages shrunk to the Kannada scans' line spacing get 11% wrong, which would make this score 35.",
-    "Character error rate: Kannada 7.9%, English 2.4%.",
-    "95% intervals for word errors, resampling books: Kannada 24% to 40%, English 2% to 7%.",
+    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 27% of words wrong, so the narrower scans are not what makes Kannada harder.",
+    "Character error rate: Kannada 6.0%, English 2.4%.",
+    "95% intervals for word errors, resampling books: Kannada 20% to 36%, English 2% to 7%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."
    ],
-   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 24% of Kannada words wrong.",
+   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 22% of Kannada words wrong.",
    "details": {
     "kannada": {
-     "pages": 98,
-     "books": 12,
-     "cer": 0.0789464032919396,
-     "wer": 0.31521739130434784,
+     "pages": 70,
+     "books": 11,
+     "cer": 0.060130584545781705,
+     "wer": 0.2655944174963833,
      "wer_95": [
-      0.24011989342806395,
-      0.40327136569664324
+      0.19722307456274932,
+      0.36020050125313285
      ]
     },
     "kannada_open_kannada": {
-     "pages": 98,
-     "books": 12,
-     "cer": 0.06089501441323818,
-     "wer": 0.2422705314009662,
+     "pages": 70,
+     "books": 11,
+     "cer": 0.04688704950902267,
+     "wer": 0.22244915326355205,
      "wer_95": [
-      0.18648495173197047,
-      0.31319120586275817
+      0.1633155845187952,
+      0.30081376859040315
      ]
     },
     "english": {
@@ -852,20 +866,6 @@
       0.019484808454425365,
       0.06569893013210105
      ]
-    },
-    "english_matched_pitch": {
-     "pages": 34,
-     "books": 10,
-     "cer": 0.05889220534622713,
-     "wer": 0.11135179042848439,
-     "wer_95": [
-      0.019496750541576405,
-      0.23854940667627814
-     ]
-    },
-    "kannada_by_width": {
-     "1200_or_more": 0.3909128121162505,
-     "under_1200": 0.3021180137422965
     },
     "consumer_tools": [
      {
@@ -907,30 +907,35 @@
     ]
    },
    "order": 6,
-   "score_exact": 12.76,
+   "score_exact": 15.14,
    "band": "Far behind"
   },
   {
    "id": "ocr-old-book",
    "title": "OCR an old book page",
    "question": "How many words does free OCR get wrong on a page printed between 1848 and 1948?",
-   "score": 9,
+   "score": 8,
    "kannada": {
-    "value": 0.482,
-    "text": "48% of words wrong"
+    "value": 0.5029,
+    "text": "50% of words wrong"
    },
    "english": {
     "value": 0.0417,
     "text": "4% of words wrong"
    },
-   "line": "Tesseract gets 48% of Kannada words wrong and 4% of English words, so Kannada needs 11.6 times the corrections.",
+   "line": "Tesseract gets 50% of Kannada words wrong and 4% of English words, so Kannada needs 12.1 times the corrections.",
    "basis": "measured",
-   "method": "Tesseract 5 with its stock model, default page mode, on validated Wikisource pages at the resolution Wikisource serves: 124 Kannada pages from 31 books (kannada-ocr-benchmark) and 60 English pages from 20 printed books, both scored the same way.",
+   "method": "Tesseract 5 with its stock model and default page mode, on validated Wikisource pages read at 1280 pixels: 112 Kannada pages from 30 books (kannada-ocr-benchmark's gold set) and 60 English pages from 20 printed books, both scored the same way.",
    "sources": [
     {
-     "label": "kannada-ocr-benchmark gold pages and Tesseract outputs",
+     "label": "kannada-ocr-benchmark gold pages",
      "url": "https://github.com/openkannada/kannada-ocr-benchmark/tree/fceb56b893e9e9ab56a66517ae342c25d2854c8c",
      "ref": "fceb56b893e9e9ab56a66517ae342c25d2854c8c"
+    },
+    {
+     "label": "Kannada outputs at 1280 pixels",
+     "url": "data/ocr-kannada/",
+     "ref": "2026-11-19"
     },
     {
      "label": "English Wikisource control pages",
@@ -969,31 +974,31 @@
     }
    ],
    "notes": [
-    "Resolution does not explain the gap: Kannada pages scanned 1200 pixels wide or more get 52% of words wrong, narrower ones 43%. English pages shrunk to the Kannada scans' line spacing get 4% wrong, which would make this score 8.",
-    "Character error rate: Kannada 10.7%, English 1.4%.",
-    "95% intervals for word errors, resampling books: Kannada 42% to 55%, English 3% to 6%.",
+    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 49% of words wrong, so the narrower scans are not what makes Kannada harder.",
+    "Character error rate: Kannada 11.4%, English 1.4%.",
+    "95% intervals for word errors, resampling books: Kannada 43% to 58%, English 3% to 6%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."
    ],
-   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 40% of Kannada words wrong.",
+   "with_open_kannada": "Open Kannada's fine-tuned Tesseract model gets 44% of Kannada words wrong.",
    "details": {
     "kannada": {
-     "pages": 124,
-     "books": 31,
-     "cer": 0.1071741799684266,
-     "wer": 0.4819501953694524,
+     "pages": 112,
+     "books": 30,
+     "cer": 0.11362964346296901,
+     "wer": 0.5029467003432421,
      "wer_95": [
-      0.42236934614483246,
-      0.5529274912756883
+      0.43305903866248696,
+      0.5761240310077519
      ]
     },
     "kannada_open_kannada": {
-     "pages": 124,
-     "books": 31,
-     "cer": 0.07619014208033678,
-     "wer": 0.40461888376975563,
+     "pages": 112,
+     "books": 30,
+     "cer": 0.08304153633067214,
+     "wer": 0.4376659542775727,
      "wer_95": [
-      0.34491746307558646,
-      0.47432128652948297
+      0.373466457843905,
+      0.5096656534954407
      ]
     },
     "english": {
@@ -1005,20 +1010,6 @@
       0.02848017034868246,
       0.056595230908542106
      ]
-    },
-    "english_matched_pitch": {
-     "pages": 53,
-     "books": 19,
-     "cer": 0.013703053703053704,
-     "wer": 0.03946955430006278,
-     "wer_95": [
-      0.02557895586218026,
-      0.05578825416629534
-     ]
-    },
-    "kannada_by_width": {
-     "1200_or_more": 0.5185770750988142,
-     "under_1200": 0.4292016507755799
     },
     "consumer_tools": [
      {
@@ -1060,7 +1051,7 @@
     ]
    },
    "order": 7,
-   "score_exact": 8.66,
+   "score_exact": 8.29,
    "band": "Far behind"
   },
   {
