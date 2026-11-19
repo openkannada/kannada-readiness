@@ -3,6 +3,8 @@
 
 # Results from other Open Kannada repositories, read at 1 commit. `clone` is a sibling checkout,
 # read first because a commit may not be pushed yet; without it the file comes through `gh api`.
+# Only its gold pages are read; kready measure ocr reads them at 1280 pixels. From 59e6e02 the
+# benchmark itself reads 1280-pixel renders, so a later edition can take its predictions directly.
 [repo.ocr_benchmark]
 repo = "openkannada/kannada-ocr-benchmark"
 ref = "fceb56b893e9e9ab56a66517ae342c25d2854c8c"

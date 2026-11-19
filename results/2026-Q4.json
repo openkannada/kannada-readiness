@@ -2,7 +2,7 @@
  "scorecard": "Kannada readiness scorecard",
  "edition": 0,
  "quarter": "2026-Q4",
- "generated_at": "2026-11-19T16:54:04Z",
+ "generated_at": "2026-11-19T16:56:15Z",
  "scale": "0 to 100 per task: 100 means the task is as easy in Kannada as in English.",
  "bands": [
   {
@@ -830,7 +830,6 @@
     }
    ],
    "notes": [
-    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 27% of words wrong, so for Kannada the narrower scans are not what makes it harder.",
     "Character error rate: Kannada 6.0%, English 2.4%.",
     "95% intervals for word errors, resampling books: Kannada 20% to 36%, English 2% to 6%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."
@@ -974,7 +973,6 @@
     }
    ],
    "notes": [
-    "On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets 49% of words wrong, so for Kannada the narrower scans are not what makes it harder.",
     "Character error rate: Kannada 11.4%, English 1.4%.",
     "95% intervals for word errors, resampling books: Kannada 43% to 58%, English 3% to 6%.",
     "Paid OCR services are not measured yet. Consumer tools that read Kannada: Google Drive (open as Google Docs OCR)."

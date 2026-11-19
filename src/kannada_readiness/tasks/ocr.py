@@ -9,13 +9,9 @@ import json
 from collections.abc import Callable
 
 from ..context import Context
-from ..measure import ocr_kannada
 from ..result import Side, Source, TaskResult
 from ..scoring import from_errors
 from . import documented
-
-STOCK = "tesseract-kan-psm3"
-OPEN_KANNADA = "tesseract-kan_ft_ofl3-psm3"
 
 TASKS = {
     "modern": ("ocr-print", "OCR a printed page", "a page printed since 1950"),
@@ -23,17 +19,10 @@ TASKS = {
 }
 
 
-def native(ctx: Context, pages: list[dict], subset: str) -> float:
-    """Stock Tesseract's word error rate on the benchmark's own scans, 500 to 1280 pixels wide."""
-    outputs = ctx.repo_file("ocr_benchmark", ocr_kannada.PREDICTIONS.format(system=STOCK)).decode("utf-8")
-    return ocr_kannada.scores(pages, outputs)[subset]["wer"]
-
-
 def _task(subset: str) -> Callable[[Context], TaskResult]:
     task_id, title, what = TASKS[subset]
 
     def evaluate(ctx: Context) -> TaskResult:
-        pages = ocr_kannada.gold_pages(ctx.repo_file("ocr_benchmark", ocr_kannada.GOLD).decode("utf-8"))
         measured = json.loads(ctx.data("ocr-kannada", "scores.json").read_text(encoding="utf-8"))
         if measured["benchmark_ref"] != ctx.pins.repos["ocr_benchmark"].ref:
             raise ValueError("data/ocr-kannada is from another benchmark ref; rerun kready measure ocr")
@@ -61,8 +50,6 @@ def _task(subset: str) -> Callable[[Context], TaskResult]:
                 *documented.sources(ctx, "ocr"),
             ],
             notes=[
-                f"On the benchmark's own scans, 500 to 1280 pixels wide, Kannada gets {native(ctx, pages, subset):.0%} "
-                "of words wrong, so for Kannada the narrower scans are not what makes it harder.",
                 f"Character error rate: Kannada {kn['cer']:.1%}, English {en['cer']:.1%}.",
                 f"95% intervals for word errors, resampling books: Kannada {kn['wer_95'][0]:.0%} to "
                 f"{kn['wer_95'][1]:.0%}, English {en['wer_95'][0]:.0%} to {en['wer_95'][1]:.0%}.",

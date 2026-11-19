@@ -21,7 +21,6 @@ from ..http import Client
 from .ocr_text import WIDTH, full_width, score_page, summary
 
 GOLD = "gold/pages.jsonl"
-PREDICTIONS = "results/predictions/{system}.jsonl"
 
 
 def gold_pages(text: str) -> list[dict]:
