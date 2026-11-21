@@ -7,7 +7,7 @@
 # benchmark itself reads 1280-pixel renders, so a later edition can take its predictions directly.
 [repo.ocr_benchmark]
 repo = "openkannada/kannada-ocr-benchmark"
-ref = "fceb56b893e9e9ab56a66517ae342c25d2854c8c"
+ref = "0b1853d89c13826b181c8a0a102c05107e4c27f0"
 clone = "../kannada-ocr-benchmark"
 
 [repo.llm_bench]

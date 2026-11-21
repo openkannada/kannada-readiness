@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -224,22 +225,28 @@ def screenshot(source: Path, out: Path, width: int, height: int, theme: str) -> 
     )
     window = max(width, 800)
     try:
-        with tempfile.TemporaryDirectory() as scratch:
-            subprocess.run(
-                [
-                    CHROME,
-                    "--headless=new",
-                    "--disable-gpu",
-                    "--hide-scrollbars",
-                    f"--user-data-dir={scratch}",
-                    f"--window-size={window},{height}",
-                    f"--screenshot={out}",
-                    frame.as_uri(),
-                ],
-                check=True,
-                capture_output=True,
-                timeout=60,
-            )
+        for attempt in range(5):
+            with tempfile.TemporaryDirectory() as scratch:
+                done = subprocess.run(
+                    [
+                        CHROME,
+                        "--headless=new",
+                        "--disable-gpu",
+                        "--hide-scrollbars",
+                        f"--user-data-dir={scratch}",
+                        f"--window-size={window},{height}",
+                        f"--screenshot={out}",
+                        frame.as_uri(),
+                    ],
+                    capture_output=True,
+                    timeout=60,
+                )
+            # Headless Chrome on macOS sometimes exits early while the display sleeps.
+            if done.returncode == 0:
+                break
+            if attempt == 4:
+                raise RuntimeError(f"Chrome failed 5 times: {done.stderr.decode(errors='replace')[-800:]}")
+            time.sleep(3)
         if window != width:
             from PIL import Image
 

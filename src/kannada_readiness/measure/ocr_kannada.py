@@ -1,11 +1,10 @@
 # SPDX-FileCopyrightText: 2026 The Open Kannada Authors
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-"""The Kannada side of the OCR tasks: kannada-ocr-benchmark's gold pages, read again at 1280 pixels.
+"""The Kannada side of the OCR tasks: kannada-ocr-benchmark's gold pages, read here at 1280 pixels.
 
-The benchmark read most modern pages from 500-pixel thumbnails (its `image_width` is the width
-Wikisource displays, not the scan's). Wikimedia serves every page at 1280 pixels, the width the
-English control is read at, so both languages are read here at the same requested width.
+Every page is requested at 1280 pixels, the width the English control is read at, whatever width
+the gold record's URL names, so both languages are read at the same requested width.
 """
 
 from __future__ import annotations
