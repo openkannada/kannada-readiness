@@ -1,0 +1,17 @@
+{
+ "kannada_input_sources": [
+  "com.apple.inputmethod.TransliterationIM.kn",
+  "com.apple.keylayout.Kannada",
+  "com.apple.keylayout.Kannada-QWERTY",
+  "com.apple.keylayout.Transliteration-kn"
+ ],
+ "kannada_voices": [
+  "Soumya kn-IN"
+ ],
+ "os": "Version 27.2.1 (Build 26B131)",
+ "speech_recognizer_en": 13,
+ "speech_recognizer_kn": [],
+ "spell_checker_languages_en": 10,
+ "spell_checker_languages_kn": [],
+ "text_recognition_kn": []
+}

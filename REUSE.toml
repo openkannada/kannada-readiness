@@ -1,0 +1,23 @@
+version = 1
+SPDX-PackageName = "kannada-readiness"
+SPDX-PackageDownloadLocation = "https://github.com/openkannada/kannada-readiness"
+
+[[annotations]]
+path = ["pyproject.toml", "uv.lock", ".gitignore", ".github/**", "sources.toml", "CLAUDE.md"]
+SPDX-FileCopyrightText = "2026 The Open Kannada Authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = ["**/*.md", "claims/**", "results/**", "data/local/**", "data/spelling/**", "data/gov-pdfs/**", "data/ocr-english/scores.json", "data/ocr-kannada/scores.json", "design/**"]
+SPDX-FileCopyrightText = "2026 The Open Kannada Authors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["data/ocr-english/pages.jsonl", "data/ocr-english/outputs.jsonl"]
+SPDX-FileCopyrightText = ["English Wikisource contributors", "2026 The Open Kannada Authors"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["data/ocr-kannada/outputs-*.jsonl"]
+SPDX-FileCopyrightText = "2026 The Open Kannada Authors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
