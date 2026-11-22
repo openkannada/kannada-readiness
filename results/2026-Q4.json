@@ -2,7 +2,7 @@
  "scorecard": "Kannada readiness scorecard",
  "edition": 0,
  "quarter": "2026-Q4",
- "generated_at": "2026-11-21T23:39:34Z",
+ "generated_at": "2026-11-22T00:22:18Z",
  "scale": "0 to 100 per task: 100 means the task is as easy in Kannada as in English.",
  "bands": [
   {
@@ -791,7 +791,7 @@
     {
      "label": "Kannada outputs at 1280 pixels",
      "url": "data/ocr-kannada/",
-     "ref": "2026-11-19"
+     "ref": "2026-11-22"
     },
     {
      "label": "English Wikisource control pages",
@@ -934,7 +934,7 @@
     {
      "label": "Kannada outputs at 1280 pixels",
      "url": "data/ocr-kannada/",
-     "ref": "2026-11-19"
+     "ref": "2026-11-22"
     },
     {
      "label": "English Wikisource control pages",
