@@ -64,3 +64,10 @@ def test_verbs_agree_with_the_count():
 
     assert agree(1, "speaks", "speak") == "speaks"
     assert (agree(0, "speaks", "speak"), agree(4, "speaks", "speak")) == ("speak", "speak")
+
+
+def test_stale_checks_a_committed_local_source_too(tmp_path):
+    (tmp_path / "probe.json").write_text('{"voices": ["Soumya kn-IN"]}')
+    good = Claim("screen_reader", "a", "yes", "yes", "probe.json", "Soumya kn-IN", "2026-11-21")
+    bad = Claim("screen_reader", "b", "yes", "yes", "probe.json", "Soumya kn_IN", "2026-11-21")
+    assert [c.platform for c, _ in stale(Pages(""), [good, bad], tmp_path)] == ["b"]

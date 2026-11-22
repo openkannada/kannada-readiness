@@ -89,14 +89,18 @@ def page_text(body: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
 
 
-def stale(client: Client, claims: list[Claim]) -> list[tuple[Claim, str]]:
-    """Claims whose source page no longer shows their quote, with the reason."""
+def stale(client: Client, claims: list[Claim], root: Path | None = None) -> list[tuple[Claim, str]]:
+    """Claims whose source no longer shows their quote, with the reason. A source is a web page, or a
+    committed file under `root` such as the macOS probe's output."""
     problems = []
     for claim in claims:
-        if not claim.source.startswith("http") or not claim.quote or claim.quote.startswith("absent from"):
+        if not claim.quote or claim.quote.startswith("absent from"):
+            continue
+        local = root / claim.source if root and not claim.source.startswith("http") else None
+        if local is None and not claim.source.startswith("http"):
             continue
         try:
-            text = page_text(client.get_text(claim.source))
+            text = local.read_text(encoding="utf-8") if local else page_text(client.get_text(claim.source))
         except Exception as error:
             problems.append((claim, f"fetch failed: {error}"))
             continue

@@ -371,7 +371,7 @@ short = "macOS"
 kannada = "yes"
 english = "yes"
 source = "data/local/macos.json"
-quote = "Soumya kn_IN"
+quote = "Soumya kn-IN"
 checked = "2026-11-21"
 note = "scripts/macos-probe.swift on macOS 27.2.1 finds the Kannada voice Soumya, which VoiceOver can use."
 

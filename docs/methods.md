@@ -67,6 +67,7 @@ The government PDF figures stay fixed until the audit is rerun: its sample of 55
 
 ## Known limits
 
+- The OCR gold pages are pinned to a commit on kannada-ocr-benchmark's `gold-set-and-runner` branch, which is not merged yet. Once it merges, pin the merge commit and rerun `kready measure ocr`.
 - The government PDF sample is 552 PDFs from 50 sites; the Kannada share has a wide interval (the audit gives 2% to 13% for clean Kannada PDFs).
 - The OCR control set is smaller than the Kannada benchmark (100 pages from 30 books), and English Wikisource has few validated printed books from after 1950, so the English modern figure has a wide interval.
 - Documented answers reflect vendor pages on the check date. A "no" for a legacy converter records that none is documented; a check on each tool would confirm it.

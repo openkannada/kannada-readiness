@@ -14,7 +14,7 @@ from pathlib import Path
 
 from . import claims, report
 from .context import Context
-from .http import Client
+from .http import Client, now
 from .measure import gov_pdfs, ocr_english, ocr_kannada, spelling
 from .scorecard import build
 from .tasks import TASKS
@@ -83,7 +83,9 @@ def measure_ocr(ctx: Context) -> None:
     ocr_english.run(
         ctx.cached, english / "pages.jsonl", tessdata, ctx.root / "cache" / "ocr-english", english / "outputs.jsonl"
     )
-    _write_json(english / "scores.json", ocr_english.scores(english / "pages.jsonl", english / "outputs.jsonl"))
+    measured = now()[:10]
+    scores = ocr_english.scores(english / "pages.jsonl", english / "outputs.jsonl")
+    _write_json(english / "scores.json", scores | {"measured": measured})
 
     kannada = ctx.data("ocr-kannada")
     kannada.mkdir(parents=True, exist_ok=True)
@@ -95,7 +97,9 @@ def measure_ocr(ctx: Context) -> None:
             ctx.cached, pages, ctx.download(download).parent, model, ctx.root / "cache" / "ocr-kannada", out
         )
         result[name] = ocr_kannada.scores(pages, out.read_text(encoding="utf-8"))
-    _write_json(kannada / "scores.json", result | {"benchmark_ref": ctx.pins.repos["ocr_benchmark"].ref})
+    _write_json(
+        kannada / "scores.json", result | {"benchmark_ref": ctx.pins.repos["ocr_benchmark"].ref, "measured": measured}
+    )
 
 
 def _write_json(path: Path, data: object) -> None:
@@ -115,7 +119,7 @@ def run(ctx: Context, quarter: str, edition: int, only: set[str] | None) -> Path
 
 
 def check_claims(ctx: Context) -> int:
-    problems = claims.stale(ctx.live, ctx.claims)
+    problems = claims.stale(ctx.live, ctx.claims, ctx.root)
     for claim, reason in problems:
         print(f"{claim.capability} / {claim.platform}: {reason} ({claim.source})")
     print(f"{len(problems)} of {len(ctx.claims)} claims need a look")

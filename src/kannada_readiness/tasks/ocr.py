@@ -45,7 +45,7 @@ def _task(subset: str) -> Callable[[Context], TaskResult]:
             f"set) and {en['pages']} English pages from {en['books']} printed books, both scored the same way.",
             sources=[
                 Source("kannada-ocr-benchmark gold pages", pin.url, pin.ref),
-                Source("Kannada outputs at 1280 pixels", "data/ocr-kannada/", "2026-11-19"),
+                Source("Kannada outputs at 1280 pixels", "data/ocr-kannada/", measured["measured"]),
                 Source("English Wikisource control pages", "data/ocr-english/pages.jsonl", "2026-11-19"),
                 *documented.sources(ctx, "ocr"),
             ],
