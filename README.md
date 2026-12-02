@@ -71,4 +71,4 @@ The Open Kannada tools that work on these gaps:
 
 Code: MIT or Apache-2.0, at your choice. Results, claims and docs: CC BY 4.0. `data/ocr-english/pages.jsonl` holds English Wikisource text under CC BY-SA 4.0. See [REUSE.toml](REUSE.toml).
 
-Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers.
+Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers. Open Kannada is supported by [DataRavel Inc. (dba Luminik)](https://www.luminik.io).
